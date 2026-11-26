@@ -96,10 +96,9 @@ A static Python server skips authentication and must not be used to test it.
 
 ## Discord invite
 
-The website uses [this community invite](https://discord.gg/mseaKJb5G).
-It never expires, has no use limit and sends new members to the welcome channel.
+The website uses [this community invite](https://discord.gg/7AwCpfSRV).
 
-To replace it, update the four Discord links in `public/index.html`.
+To replace it, update the Discord links in `public/index.html` and `public/launch.html`.
 Existing invites can be managed in Discord under **Server Settings → Invites**.
 
 
