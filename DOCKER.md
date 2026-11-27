@@ -2,29 +2,28 @@
 
 [All guides](README.md)
 
-For Docker, Portainer and compatible NAS systems. The prebuilt image supports
-Linux AMD64 and ARM64. You do not need to build it or install Python or Java
-on the server.
+Use this if you have Docker, Portainer or a NAS. It takes about 10 minutes.
+You don't need to install or build anything else on the server.
 
-## 1. Put the original APK on your server
+**You need:** your original Nemo's Reef Android 1.8.1 APK.
 
-Copy your original Android 1.8.1 APK onto the computer **running Docker**.
+## 1. Copy your APK to the server
 
-For example, you might put it at `/media/nemo/nemo.apk`. Use your own actual
-path. A Windows network address such as `\\NAS\share\nemo.apk` is not a Linux
-server path.
+Copy the APK onto the machine that runs Docker, for example your NAS.
 
-The server reads item definitions, text and the starting reef from this file.
-It does not run the Android app.
+Make a note of its full path, for example `/media/nemo/nemo.apk`.
+You'll need it in the next step.
 
-## 2. Copy the Compose file
+> Use the server's own path, starting with `/`. A Windows address like
+> `\\NAS\share\nemo.apk` won't work.
 
-This version lets Docker look after your saved reefs. **Change the APK
-`source:` path.** If port 8080 is already used, choose a free port using
-[the port-conflict instructions](TROUBLESHOOTING.md#port-is-already-allocated).
+## 2. Start it
 
-Want saves in your own visible folder instead? Use [Shared folders](SHARES.md)
-in place of this step.
+**In Portainer:**
+
+1. Go to **Stacks → Add stack**.
+2. Call it `nemos-reef`.
+3. Paste this into the **Web editor**:
 
 ```yaml
 name: nemos-reef
@@ -37,7 +36,7 @@ services:
       - "8080:8080"
     volumes:
       - type: bind
-        # Change this to your original APK's full path on the Docker host.
+        # Change this to your APK's full path from step 1.
         source: /path/to/nemo.apk
         target: /game/nemo.apk
         read_only: true
@@ -51,42 +50,39 @@ volumes:
     name: nemos-reef_reef-data
 ```
 
-[Copy the raw Compose file](https://raw.githubusercontent.com/lozza/nemos-reef-revival/main/compose.yaml).
+4. Change **only** the `source:` line to your APK's path from step 1.
+5. Click **Deploy the stack**.
 
-Keep `target: /game/nemo.apk` unchanged: that is the path inside the container.
-`read_only: true` lets the server read the APK without changing it.
-`reef-data:/data` stores accounts and reefs in the Docker volume
-`nemos-reef_reef-data`.
+**From a terminal instead:** save the file above as `compose.yaml`, change the
+`source:` line, then run `docker compose up -d` in that folder.
 
-## 3. Start it
+**On OpenMediaVault:** see [the OMV steps](OMV.md).
 
-**Portainer:** open **Stacks → Add stack → Web editor**, name the stack
-`nemos-reef`, paste your edited Compose file, then **Deploy the stack**.
+## 3. Check it works
 
-**Docker terminal:** save your edited file as `compose.yaml`. Open a terminal
-in that folder and run:
-
-```sh
-docker compose up -d
-```
-
-**OpenMediaVault:** follow [the OMV steps](OMV.md).
-
-## 4. Check it works
-
-Open this address in a browser on your home network, replacing the IP:
+On any device on your home Wi-Fi, open this in a browser, using your server's IP:
 
 ```text
 http://YOUR-SERVER-IP:8080/healthz
 ```
 
-You should see `{"status":"ok"}`. If you changed the host port, use that port
-here too. Keep the server's address handy, without `/healthz`.
+If you see `{"status":"ok"}`, you're done here. 🎉
 
-**Next: [Patch and install the APK](PATCHING.md).**
+Keep that address, **without** the `/healthz` on the end, for example
+`http://192.168.1.20:8080`.
 
-For updates, see [Saves and backups](SAVES.md#update-the-server).
-For errors, see [Troubleshooting](TROUBLESHOOTING.md).
+**Next: [Patch and install the game](PATCHING.md).**
 
-For algae exchanges, seed settings and the previous-economy option, see
-[Revival economy](ECONOMY.md).
+## If something's different for you
+
+- **Port 8080 is already in use?** Change the **left** number in `"8080:8080"`
+  (for example `"8085:8080"`) and use that number everywhere instead of 8080.
+  See [port problems](TROUBLESHOOTING.md#port-is-already-allocated).
+- **Want your saves in a folder you can see?** Use [Shared folders](SHARES.md)
+  instead of step 2.
+- **Updating later?** See [Saves and backups](SAVES.md#update-the-server).
+- **Something not working?** See [Troubleshooting](TROUBLESHOOTING.md).
+- **Algae exchange and seed settings:** see [Revival economy](ECONOMY.md).
+
+Your reefs are saved in Docker (the `nemos-reef_reef-data` volume), so they
+stay safe when you update or restart the server.

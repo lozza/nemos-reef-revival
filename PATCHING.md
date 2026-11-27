@@ -1,136 +1,101 @@
-# Patch and install the APK
+# Patch and install the game
 
 [All guides](README.md)
 
-Do this **after** setting up the [Docker](DOCKER.md) or [Windows](WINDOWS.md)
-server. Patching makes a copy of the Android game that connects to your server.
+Do this **after** your server is running and its `/healthz` check says
+`{"status":"ok"}`.
 
-These steps run on a Windows PC. Your Docker server can stay on your NAS.
+This makes your own copy of the game that talks to your server. You do it on a
+**Windows PC**, even if your server is on a NAS.
 
-## 1. Prepare the patcher
+> **Followed the [Easy setup (Windows PC)](WINDOWS.md)?** You don't need this
+> page, it's all in there.
 
-If you followed Windows setup, reuse your existing project folder and Python.
+---
 
-Otherwise:
+## 1. Get your PC ready (one time only)
 
-1. Install [Python for Windows](https://www.python.org/downloads/windows/).
-   Enable **Add python.exe to PATH** if offered.
-2. [Download the server and patcher ZIP](https://github.com/lozza/nemos-reef-revival/archive/refs/heads/re-notes.zip)
-   and **Extract All**.
-3. Open the extracted folder containing `patch-apk.bat` and `patcher`.
-4. Put your **original Android 1.8.1 APK** there and name it `nemo.apk`.
+1. **Install Python:** [download it](https://www.python.org/downloads/windows/),
+   open it, ⚠️ **tick "Add python.exe to PATH"**, then click **Install Now**.
+2. **Install Java:** [download it](https://adoptium.net/temurin/releases/)
+   (the **Windows JRE .msi**), open it and keep clicking **Next**.
+3. **Download the project:** [click here](https://github.com/lozza/nemos-reef-revival/archive/refs/heads/re-notes.zip),
+   then right-click the file in Downloads → **Extract All** → **Extract**.
+   The folder that opens is your **Nemo folder**.
+4. **Download the signing tool:** [click here](https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar),
+   then move it into the **patcher** folder inside your Nemo folder.
+5. **Add your game file:** copy your original Nemo's Reef APK into the Nemo
+   folder and rename it to `nemo` (or `nemo.apk` if you can see file endings).
 
-Then install the signing tools:
+## 2. Know your server's address
 
-1. Install a Windows JRE from [Adoptium Temurin](https://adoptium.net/temurin/releases/),
-   choosing the architecture for your PC.
-2. [Download uber-apk-signer 1.3.0](https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar).
-3. Put `uber-apk-signer-1.3.0.jar` in the project's **patcher** folder.
+It's the address from your `/healthz` check, **without** the `/healthz`.
 
-Signing lets Android install the modified APK. These tools belong on the
-patching PC; they are not needed on a Docker host.
+For example: `192.168.1.20` and port `8080`.
 
-## 2. Check the server address
-
-Use the address that passed your server's health check, **without `/healthz`**.
-
-For example: `http://192.168.1.20:8080`.
-
-For Docker, use the Docker host's IP and the **left-hand port** in
-`"8080:8080"`. Use the NAS IP if the server runs on a NAS.
-For Windows, use the PC's IPv4 address.
-
-The phone must be able to reach that address. Check its `/healthz` page in
-the phone's browser first.
+- **NAS or Docker:** it's the NAS's IP address.
+- **Changed the port?** Use the **left** number from `"8085:8080"`.
 
 ## 3. Download the original music (required)
 
-The original Android APK does **not** contain the background music. Complete
-this step before patching so the installed game has its original soundtrack.
+The Android game came without its music, so you add it yourself.
 
-1. Open [Nemo's Reef — original soundtrack downloads](https://downloads.khinsider.com/game-soundtracks/album/nemos-reef-android-ios-gamerip-2012).
-2. Download the four original tracks, **Music 0** through **Music 3**, as MP3
-   files. Downloading them separately is fine.
-3. Create a folder named **music** inside the project folder, next to
-   `patch-apk.bat` and `nemo.apk`.
-4. Name the files exactly as follows. Keep their real `.mp3` extension;
-   do not name them `music0.mp3.mp3`.
+1. Go to [the Nemo's Reef soundtrack page](https://downloads.khinsider.com/game-soundtracks/album/nemos-reef-android-ios-gamerip-2012).
+2. Download the 4 tracks **Music 0**, **Music 1**, **Music 2** and **Music 3** as MP3.
+3. In your Nemo folder, make a new folder called `music`.
+4. Put the 4 files in it and rename them to:
 
-| Original track | Required filename in the music folder |
+| Track | Rename it to |
 |---|---|
-| Music 0 (track 1) | `music0.mp3` |
-| Music 1 (track 2) | `music1.mp3` |
-| Music 2 (track 3) | `music2.mp3` |
-| Music 3 (track 4) | `music3.mp3` |
+| Music 0 | `music0` |
+| Music 1 | `music1` |
+| Music 2 | `music2` |
+| Music 3 | `music3` |
 
-Your folder should look like this:
-
-```text
-project-folder/
-  nemo.apk
-  patch-apk.bat
-  patcher/
-  music/
-    music0.mp3
-    music1.mp3
-    music2.mp3
-    music3.mp3
-```
-
-The patcher also accepts real Ogg files named `music0.ogg` through
-`music3.ogg`; MP3 downloads do not need conversion. Keep one version of
-each track in the folder, because Ogg files take priority over MP3 files
-with the same number.
-
-The Windows batch patcher picks up this folder automatically. A command-line
-patch must include **`--music music`**, as shown below. Check that the patcher
-prints **`adding 4 music track(s) from music`** before installing the result.
-If fewer tracks are found, fix the filenames and rebuild the patched APK.
-
-Adding files to the folder after patching does not update an already-built
-APK. The tracks are packed into the patched game on the patching PC; they
-do not need to be installed on the Docker host. Music downloads are separate
-from this repository and do not include the game APK.
+(If you can see file endings, they should be `music0.mp3` and so on, **not**
+`music0.mp3.mp3`.)
 
 ## 4. Make the patched copy
 
-**If your server uses port 8080:** double-click **patch-apk.bat**, enter just
-the IP address (for example `192.168.1.20`) and press Enter.
+**If your port is 8080:**
 
-**If you chose another port:** open Command Prompt in the project folder and
-run this, replacing the whole example address with yours:
+1. Double-click **patch-apk.bat** in your Nemo folder.
+2. Type your server's IP address (for example `192.168.1.20`) and press **Enter**.
+
+**If your port is something else (like 8085):**
+
+1. In your Nemo folder, click the address bar at the top, type `cmd` and press **Enter**.
+2. Type this, using your IP and port, then press **Enter**:
 
 ```bat
-python patcher/patch_apk.py nemo.apk http://192.168.1.20:8081 --debug-log --music music
+python patcher/patch_apk.py nemo.apk http://192.168.1.20:8085 --music music
 ```
 
-Wait for `wrote signed nemo-private.apk`. Texture conversion can take a minute.
-If it says **UNSIGNED**, fix the Java/signing-tool setup and run it again.
+Then wait. It takes a few minutes.
 
-Keep the original `nemo.apk`. Docker continues to use that original file.
+✅ When it says **wrote signed nemo-private.apk**, it's done. Check it also
+said **adding 4 music track(s)**.
 
-## 5. Install and play
+❌ If it says **UNSIGNED**, Java or the signing tool from step 1 is missing.
 
-Copy **nemo-private.apk** to your Android device, open it in Files/Downloads,
-and choose **Install**. If prompted, allow that file app to install unknown apps.
+## 5. Install it on your tablet
 
-The game requires Android support for **32-bit apps**. It cannot install on
-a device that only runs 64-bit apps.
+1. Copy `nemo-private.apk` to your tablet (USB cable, Google Drive or email).
+2. Tap it on the tablet. If asked, allow **install unknown apps**.
+3. Tap **Install**.
+4. Open Nemo's Reef and pick a player name. Have fun! 🐠
 
-Keep the server running, then open the game. On a new installation, choose
-your player name when asked.
+---
 
-**For the algae exchange:** download the latest project ZIP and patch the original
-APK again. Update the server too. The exchange stays hidden on older patched
-APKs; the server's seed changes work with those older APKs.
+## Good to know
 
-**Already playing?** Keep the existing app data and use the same signing setup
-when installing an update. Do not uninstall or clear app data to fix an update:
-see [installation troubleshooting](TROUBLESHOOTING.md#android-will-not-install-the-apk)
-and [save protection](SAVES.md).
-
-If the server IP or port changes, patch the original APK again with the new
-address and install the updated copy.
-
-[Emulator and music options](DEVELOPMENT.md#patcher-options) ·
-[Connection problems](TROUBLESHOOTING.md#the-game-cannot-connect)
+- **Never uninstall the game** to fix a problem. You could lose your reef.
+  To update, just install the new copy over the top. See [Saves](SAVES.md).
+- **Keep your original APK.** The server needs it, and you always patch the
+  original, never the patched copy.
+- **Changed your server's IP or port?** Make a new patched copy (step 4) and
+  install it over the top.
+- The game needs a tablet that can run **32-bit apps**.
+- **Stuck?** See [connection problems](TROUBLESHOOTING.md#the-game-cannot-connect)
+  or ask in the Discord.
+- Emulators and other options: see [Development](DEVELOPMENT.md#patcher-options).

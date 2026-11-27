@@ -6,6 +6,22 @@ An unofficial fan project for playing Nemo's Reef Android 1.8.1 on a server
 you run at home. The project is in early development:
 [what works and what is still missing](STATUS.md).
 
+## Start here
+
+**New to this?** 👉 **[Easy setup (Windows PC)](WINDOWS.md)**
+
+It's one page, step by step, from nothing to playing. No experience needed.
+
+You'll need:
+
+- A Windows PC that stays on while you play
+- An Android tablet or phone on the same Wi-Fi
+- Your own copy of the Nemo's Reef Android 1.8.1 game file (APK). It isn't included.
+
+**Already know Docker or have a NAS?** Use [Docker setup](DOCKER.md) or
+[OpenMediaVault setup](OMV.md) for the server, then
+[Patch and install the game](PATCHING.md).
+
 ## Experimental desktop prototype
 
 A separate Windows/Linux prototype runs the original game without Android.
@@ -15,23 +31,6 @@ yet. See [desktop status, controls, setup and saves](DESKTOP.md).
 
 The [website countdown](https://nemos-reef-revival.pages.dev/) is counting down
 to the Windows version. It does not announce a verified Linux release.
-
-## Start here
-
-**1. Choose where to run the server.** Follow one guide:
-
-| Your setup | Guide |
-|---|---|
-| Docker, Portainer or a NAS | [Docker setup](DOCKER.md) |
-| OpenMediaVault with the Compose plugin | [OpenMediaVault setup](OMV.md) |
-| A Windows PC, without Docker | [Windows setup](WINDOWS.md) |
-
-**2. Connect the game.** Once the server is running, follow
-[Patch and install the APK](PATCHING.md). This step is the same for every server.
-
-You need your own original Android 1.8.1 APK and an Android device that supports
-32-bit apps. Game files are not included. The server reads game definitions from
-the original APK; a separate patched copy runs on your Android device.
 
 ## What's different from the original?
 

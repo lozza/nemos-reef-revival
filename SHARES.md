@@ -80,7 +80,7 @@ when copying an existing database.
 
 ## 3. Deploy the game server
 
-Go back to [Docker setup, step 3](DOCKER.md#3-start-it) or
+Go back to [Docker setup, step 2](DOCKER.md#2-start-it) or
 [OMV setup, step 2](OMV.md#2-deploy) and deploy the edited
 `compose.shares.yaml` as your game stack.
 

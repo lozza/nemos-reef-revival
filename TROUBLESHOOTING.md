@@ -19,7 +19,7 @@ ports:
 
 Change only the number on the **left**. Keep the container port on the right
 as 8080. Use the chosen port in both the health-check URL and the
-[APK patcher](PATCHING.md#3-make-the-patched-copy).
+[APK patcher](PATCHING.md#4-make-the-patched-copy).
 
 ## APK file not found or invalid mount
 

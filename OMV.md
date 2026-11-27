@@ -14,7 +14,7 @@ Choose one Compose file:
 
 | Where to save reefs | File and instructions |
 |---|---|
-| Let Docker manage saves; easiest setup | [Docker setup, steps 1–2](DOCKER.md#1-put-the-original-apk-on-your-server) |
+| Let Docker manage saves; easiest setup | [Docker setup, steps 1–2](DOCKER.md#1-copy-your-apk-to-the-server) |
 | In a folder on your own share | [Shared folders](SHARES.md) |
 
 ## 2. Deploy

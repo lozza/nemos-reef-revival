@@ -1,70 +1,154 @@
-# Windows setup
+# Easy setup (Windows PC)
 
 [All guides](README.md)
 
-Run the server directly on a Windows PC, without Docker. The PC must stay on,
-awake and connected while you play.
+New to this? **Follow this page from top to bottom and you'll be playing at the end.**
+Do each step in order. Don't skip any.
 
-## 1. Install Python
+**What you need:**
 
-Install [Python for Windows](https://www.python.org/downloads/windows/).
-The server has been tested with Python 3.12 and 3.14.
-If the installer offers **Add python.exe to PATH**, enable it.
+- A Windows PC (it stays switched on while you play)
+- An Android tablet or phone on the **same Wi-Fi** as the PC
+- The Nemo's Reef game file, called an **APK** (version 1.8.1). We can't share it, you need your own copy.
 
-Open Command Prompt and check:
+---
 
-```bat
-python --version
-```
+## Part 1: Get your PC ready (one time only)
 
-The server uses Python's built-in libraries; there are no extra Python packages
-to install. Java is needed later for APK patching, not for running this server.
+### Step 1. Install Python
 
-## 2. Download the project
+1. Click here: [Download Python](https://www.python.org/downloads/windows/)
+2. Click the big yellow **Download** button.
+3. Open the file you downloaded.
+4. ⚠️ At the bottom of the first screen, **tick the box that says "Add python.exe to PATH"**.
+5. Click **Install Now**. Wait for it to finish, then close it.
 
-1. [Download the server and patcher ZIP](https://github.com/lozza/nemos-reef-revival/archive/refs/heads/re-notes.zip).
-2. Right-click it and choose **Extract All**.
-3. Open the extracted folder containing `start-server.bat`, `server` and `patcher`.
-   This is your **project folder**.
-4. Copy your original Android 1.8.1 APK into that folder and name it `nemo.apk`.
+### Step 2. Install Java
 
-Use the linked ZIP: the source files are on the `re-notes` branch.
+1. Click here: [Download Java](https://adoptium.net/temurin/releases/)
+2. Download the **Windows** **JRE** **.msi** file.
+3. Open it and keep clicking **Next** until it's installed.
 
-## 3. Start the server
+### Step 3. Download Nemo's Reef Revival
 
-Double-click **start-server.bat**. If Windows Firewall asks, allow access on
-**Private networks**.
+1. Click here: [Download the project](https://github.com/lozza/nemos-reef-revival/archive/refs/heads/re-notes.zip)
+2. Find the file in your **Downloads** folder.
+3. **Right-click** it and choose **Extract All**, then **Extract**.
+4. A new folder opens. You'll see a file called `start-server.bat` in it.
+   **This is your Nemo folder.** Keep it open.
 
-Keep that window open. Saved accounts and reefs go into `server\data`
-inside the project folder.
+### Step 4. Download the signing tool
 
-## 4. Find your address and check it
+1. Click here: [Download uber-apk-signer](https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar)
+2. Move the downloaded file into the **patcher** folder inside your Nemo folder.
 
-In Command Prompt, run `ipconfig`. Find the **IPv4 Address** for your active
-Wi-Fi or Ethernet adapter, for example `192.168.1.20`.
+### Step 5. Add your game file
 
-From a browser on the same home network, open:
+1. Copy your Nemo's Reef APK into your Nemo folder.
+2. Rename it to exactly: `nemo`
+
+   (If Windows shows file endings, make it `nemo.apk`.)
+
+### Step 6. Add the music
+
+The Android game came without its music, so you add it yourself. Follow
+[the music step](PATCHING.md#3-download-the-original-music-required) and then come back here.
+
+---
+
+## Part 2: Start the server
+
+### Step 7. Start it
+
+1. In your Nemo folder, **double-click** `start-server.bat`.
+2. A black window opens. **Leave it open.** That's the server running.
+3. If Windows asks about the firewall, click **Allow**.
+
+> Every time you want to play, start this first.
+
+### Step 8. Find your PC's number (its IP address)
+
+1. Press the **Windows key**, type `cmd` and press **Enter**.
+2. Type `ipconfig` and press **Enter**.
+3. Look for the line **IPv4 Address**. Write down the number, for example
+   `192.168.1.20`. **This is your PC's number.**
+
+### Step 9. Check it works
+
+On your tablet, open the web browser and go to (using your number):
 
 ```text
 http://192.168.1.20:8080/healthz
 ```
 
-Replace the example IP with yours. You should see `{"status":"ok"}`.
-The `0.0.0.0` shown in the server window is not the address to enter on your phone.
+✅ If it says `{"status":"ok"}`, it's working!
 
-**Next: [Patch and install the APK](PATCHING.md)** using your PC's IP and port 8080.
+❌ If the page doesn't load, check the black window is still open and both
+devices are on the same Wi-Fi. Then see [Troubleshooting](TROUBLESHOOTING.md).
 
-If 8080 is busy, close the server window and run this from the project folder,
-replacing 8081 with a free port:
+---
+
+## Part 3: Make your copy of the game
+
+### Step 10. Make it
+
+1. In your Nemo folder, **double-click** `patch-apk.bat`.
+2. It asks for your address. Type **your PC's number** from Step 8
+   (for example `192.168.1.20`) and press **Enter**.
+3. Wait. It can take a few minutes.
+4. When it says **wrote signed nemo-private.apk**, it's done.
+
+A new file called `nemo-private.apk` is now in your Nemo folder.
+**This is your game.**
+
+---
+
+## Part 4: Put it on your tablet
+
+### Step 11. Install it
+
+1. Copy `nemo-private.apk` to your tablet, using a USB cable, Google Drive,
+   or emailing it to yourself.
+2. On the tablet, tap the file to open it.
+3. If it asks, allow it to **install unknown apps**.
+4. Tap **Install**.
+
+### Step 12. Play! 🐠
+
+1. Make sure the black server window is open on your PC.
+2. Open **Nemo's Reef** on your tablet.
+3. Pick a player name.
+
+That's it, enjoy your reef!
+
+---
+
+## Good to know
+
+- **The PC must be on, with the black window open, whenever you play.**
+- **Never uninstall the game** to fix a problem. You could lose your reef.
+  Ask in Discord first.
+- **Your reef is saved** in the `server\data` folder inside your Nemo folder.
+  Back that folder up now and then.
+- The game needs a tablet that can run **32-bit apps**. Most older and mid-range
+  Android tablets can. Some very new phones can't.
+- **Stuck?** See [Troubleshooting](TROUBLESHOOTING.md) or ask in the
+  [Discord](https://nemos-reef-revival.pages.dev/).
+
+<details>
+<summary>For tech-savvy people: using a different port</summary>
+
+If port 8080 is already used on your PC, close the server window, open
+Command Prompt in the Nemo folder and run (changing 8081 to a free port):
 
 ```bat
 python server/nemo_server.py --apk nemo.apk --data server/data --port 8081
 ```
 
-Use that port when checking and patching. Use this command to start the server
-each time; the double-click launcher always uses 8080.
+Then patch with:
 
-[Problems?](TROUBLESHOOTING.md) · [Backups and updates](SAVES.md)
+```bat
+python patcher/patch_apk.py nemo.apk http://YOUR-PC-NUMBER:8081 --music music
+```
 
-For algae exchanges, seed settings and the previous-economy option, see
-[Revival economy](ECONOMY.md).
+</details>
