@@ -15,10 +15,10 @@ This makes your own copy of the game that talks to your server. You do it on a
 
 ## 1. Get your PC ready (one time only)
 
-1. **Install Python:** [download it](https://www.python.org/downloads/windows/),
+1. **Install Python:** [download it](https://www.python.org/ftp/python/3.13.1/python-3.13.1-amd64.exe),
    open it, ⚠️ **tick "Add python.exe to PATH"**, then click **Install Now**.
-2. **Install Java:** [download it](https://adoptium.net/temurin/releases/)
-   (the **Windows JRE .msi**), open it and keep clicking **Next**.
+2. **Install Java:** [download it](https://api.adoptium.net/v3/installer/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse?project=jdk),
+   open it and keep clicking **Next**, then **Install**.
 3. **Download the project:** [click here](https://github.com/lozza/nemos-reef-revival/archive/refs/heads/re-notes.zip),
    then right-click the file in Downloads → **Extract All** → **Extract**.
    The folder that opens is your **Nemo folder**.

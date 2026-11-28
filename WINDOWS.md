@@ -17,17 +17,15 @@ Do each step in order. Don't skip any.
 
 ### Step 1. Install Python
 
-1. Click here: [Download Python](https://www.python.org/downloads/windows/)
-2. Click the big yellow **Download** button.
-3. Open the file you downloaded.
-4. ⚠️ At the bottom of the first screen, **tick the box that says "Add python.exe to PATH"**.
-5. Click **Install Now**. Wait for it to finish, then close it.
+1. Click here: [Download Python](https://www.python.org/ftp/python/3.13.1/python-3.13.1-amd64.exe). It downloads straight away.
+2. Open the file you downloaded (it's in your **Downloads** folder).
+3. ⚠️ At the bottom of the first screen, **tick the box that says "Add python.exe to PATH"**.
+4. Click **Install Now**. Wait for it to finish, then close it.
 
 ### Step 2. Install Java
 
-1. Click here: [Download Java](https://adoptium.net/temurin/releases/)
-2. Download the **Windows** **JRE** **.msi** file.
-3. Open it and keep clicking **Next** until it's installed.
+1. Click here: [Download Java](https://api.adoptium.net/v3/installer/latest/21/ga/windows/x64/jre/hotspot/normal/eclipse?project=jdk). It downloads straight away.
+2. Open the file you downloaded and keep clicking **Next**, then **Install**.
 
 ### Step 3. Download Nemo's Reef Revival
 
