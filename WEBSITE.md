@@ -97,7 +97,7 @@ completely, so don't use one to test it.
 
 ## Discord invite
 
-The website uses [this Discord invite](https://discord.gg/7AwCpfSRV).
+The website uses [this Discord invite](https://discord.gg/2J3TqJn4jk).
 
 To change it, update the Discord links in `public/index.html` and
 `public/launch.html`. You can manage invites in Discord under

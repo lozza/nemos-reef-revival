@@ -22,7 +22,7 @@ Windows version.
 
 The `re-notes` branch only has the Android server and patcher, so its ZIP
 won't give you the desktop game. If you'd like to try a test build, ask in
-the [Discord](https://discord.gg/7AwCpfSRV). The Android APK and the Docker
+the [Discord](https://discord.gg/2J3TqJn4jk). The Android APK and the Docker
 image aren't the desktop game either.
 
 ## What works on Windows so far
@@ -146,7 +146,7 @@ what packages your distro needs are all still untested.
 ## Reporting a desktop bug
 
 Post in the desktop-prototype channel on the
-[Discord](https://discord.gg/7AwCpfSRV), or open a
+[Discord](https://discord.gg/2J3TqJn4jk), or open a
 [GitHub issue](https://github.com/lozza/nemos-reef-revival/issues). Say
 which build you're on (its date), what you did, the last screen or button,
 and add a screenshot or the error. If it's about speed, say which scene and
@@ -161,4 +161,4 @@ Check them before you share them, as they can include your player ID and your
 home network address. Don't post your save, the APK or music files publicly.
 
 [Android setup](PATCHING.md) · [Android/server status](STATUS.md) ·
-[Project Discord](https://discord.gg/7AwCpfSRV)
+[Project Discord](https://discord.gg/2J3TqJn4jk)
