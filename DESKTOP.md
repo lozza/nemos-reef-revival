@@ -2,60 +2,56 @@
 
 [All guides](README.md)
 
-**Experimental prototype — status checked 27 October 2026.**
+**Experimental. Last updated 27 October 2026.**
 
-This work runs the original Nemo's Reef ARM game engine in a desktop window,
-using a compatibility layer and ARM emulation. Android, an Android emulator,
-and a Java runtime are not used by the desktop client. It is still early
-development and is not a finished native Windows/Linux port.
+This runs the original Nemo's Reef game in a window on your computer. It
+emulates the phone's ARM chip, so you don't need Android, an emulator or Java.
+It's still early and slow, and it's not a proper native Windows or Linux port
+yet.
 
-The [website countdown](https://nemos-reef-revival.pages.dev/) is counting down
-to the Windows version. It does not announce a verified Linux release.
+The [website countdown](https://nemos-reef-revival.pages.dev/) is for the
+Windows version.
 
-## Availability and platform status
+## Where it's at
 
-| Platform | Current status |
+| Platform | Status |
 |---|---|
-| Windows | A developer test build has run the original reef, UI, pointer input, sound effects and opening gameplay. Fullscreen is implemented. |
-| Linux | Intended target. No Linux build or gameplay session has been verified. |
-| Public desktop downloads | No desktop installer, release asset or desktop source snapshot is published in this repository yet. |
+| Windows | A test build runs the original reef, menus, mouse, sound effects and the start of the game. Fullscreen works. |
+| Linux | Planned, but I haven't built or played it on Linux yet. |
+| Public download | Not yet. There's no installer or desktop code on GitHub so far. |
 
-The public `re-notes` branch currently contains the Android server and patcher.
-Downloading that ZIP does not provide the desktop client described here.
-Ask the maintainer in the [project Discord](https://discord.gg/mseaKJb5G)
-whether a current experimental test build or desktop-source snapshot is
-available. Do not treat an Android APK or the Docker image as a desktop game.
+The `re-notes` branch only has the Android server and patcher, so its ZIP
+won't give you the desktop game. If you'd like to try a test build, ask in
+the [Discord](https://discord.gg/7AwCpfSRV). The Android APK and the Docker
+image aren't the desktop game either.
 
-## What has been checked on Windows
+## What works on Windows so far
 
-- Original reef graphics, fish animation and opening dialogue.
-- Mouse input, text entry, algae collection, Nursery selection and first plant
-  placement, including saving rewards and plant positions.
-- Fullscreen, correct game proportions, mouse mapping and returning to the
-  original window size and position.
-- Original sound effects from the APK.
-- Daily-bonus recovery on a copy of an affected save: two remaining rewards
-  revealed correctly, the counter reached zero, and the game returned to the
-  reef. The XP already credited by the earlier crash was retained.
-- 163 desktop tests and five daily-reward server tests passed for the
-  27 October developer snapshot. These checks do not establish that all
-  gameplay, menus or later quests work.
+- The original reef graphics, fish animations and opening conversation.
+- Mouse, typing, collecting algae, picking a plant in the Nursery and placing
+  your first plant, and it saves your rewards and where you put things.
+- Fullscreen in the right shape, with the mouse lined up properly, and going
+  back to the normal window size.
+- The original sound effects from the APK.
+- The daily bonus crash is fixed. I tested it on a copy of a save that had
+  the crash and it now finishes properly. Any XP the old crash gave you stays.
+- All the automated tests pass on the 27 October build, but that doesn't
+  cover every menu or later quests yet.
 
-## How to try a provided Windows test build
+## Trying a Windows test build
 
-These instructions apply **after the maintainer provides a desktop test
-package**; there is no public download link to one yet.
+This is for when I've sent you a test build. There's no public download yet.
 
 1. Extract the whole package into a folder on your PC.
-2. Keep `NemosReef.exe`, its `_internal` folder and your original Android 1.8.1
-   APK named `nemo.apk` together. Keep the original APK unchanged.
-3. Double-click **NemosReef.exe**. The self-contained Windows build does not
-   require a separate Python or Android installation.
-4. Allow several minutes for the first reef load. A responsive loading window
-   does not mean the game has finished loading.
-5. Use the mouse and controls below. Close the window normally when finished.
+2. Put your original Android 1.8.1 APK in the same folder as
+   `NemosReef.exe` and its `_internal` folder, and name it `nemo.apk`.
+   Don't change the APK itself.
+3. Double-click **NemosReef.exe**. You don't need Python or Android.
+4. The first load can take several minutes, even if the loading window looks
+   like it's done.
+5. Play with the controls below, and just close the window when you're done.
 
-To start fullscreen from PowerShell in that folder:
+To start in fullscreen, open PowerShell in that folder and run:
 
 ```powershell
 .\NemosReef.exe --fullscreen
@@ -65,65 +61,60 @@ To start fullscreen from PowerShell in that folder:
 
 | Action | Control |
 |---|---|
-| Select buttons and objects | Left click |
-| Drag an object or the reef where the original UI permits it | Hold the left mouse button and move |
-| Edit a name or age field | Click the field, type, then press Enter |
-| Toggle fullscreen | F11 or Alt+Enter |
-| Leave fullscreen | Esc while the game window has keyboard focus |
-| Exit | Close the game window |
+| Select buttons and things on the reef | Left click |
+| Drag something, or move around the reef | Hold the left mouse button and move |
+| Type a name or age | Click the box, type, then press Enter |
+| Fullscreen on or off | F11 or Alt+Enter |
+| Leave fullscreen | Esc (click the game window first) |
+| Quit | Close the game window |
 
-Fullscreen preserves the game's proportions. Black bars appear when the
-monitor has a different shape. Mouse input accounts for those bars and
-display scaling.
+Fullscreen keeps the game's shape, so you'll see black bars if your screen
+is a different shape. The mouse still lines up properly.
 
-## Server setup and saves
+## Server and saves
 
-The normal desktop launcher starts **its own local server**, bound to
-`127.0.0.1` on an automatically selected port. It stops that server when the
-game closes. You do not need to start Docker for this launcher.
+The desktop game starts **its own little server** on your PC when you open it
+and stops it when you close the game. You don't need Docker.
 
-**It does not connect to your existing Docker, NAS or Android server by
-default.** Its account and reef data are separate. Sharing saves or migrating
-a reef between those setups has not been validated.
+**It doesn't use your Docker, NAS or Android server.** Your desktop reef is
+separate, and I haven't tested moving a reef between them yet.
 
-| Run type | Save location |
+| How you run it | Where your save is |
 |---|---|
-| Packaged Windows build | `%LOCALAPPDATA%\NemosReef\work\play\` |
-| Developer source launcher | `desktop/work/play/` inside that source snapshot |
+| Windows test build | `%LOCALAPPDATA%\NemosReef\work\play\` |
+| From the source code | `desktop/work/play/` in that copy of the code |
 
-Inside the save folder, `client-data` holds the desktop client profile and
-`server-data/nemo.db` holds the local server's accounts and reefs. Keep both
-when backing up. Close the game before copying them.
+In that folder, `client-data` is your game profile and `server-data/nemo.db`
+is your reef. Back up both, with the game closed.
 
-New packaged Windows builds reuse the same default save location. Changing
-the folder containing the executable does not create a new save by itself.
-Source-development saves are separate from packaged Windows saves.
+New test builds use the same save folder, so moving the game to another
+folder won't start you a new reef. Running from the source code uses its own
+separate save.
 
-## Developer launch instructions
+## Running from the source code
 
-A desktop-source snapshot must contain `desktop/play.py`,
-`desktop/requirements-graphics.txt` and `server/nemo_server.py`.
-The commands below require that snapshot, not the current public server ZIP.
+You'll need a copy of the desktop source code that has `desktop/play.py`,
+`desktop/requirements-graphics.txt` and `server/nemo_server.py` in it. The
+normal server ZIP won't work.
 
-### Windows source snapshot
+### Windows
 
-The tested development environment used Python 3.14 on Windows. Put your
-original APK at the snapshot root as `nemo.apk`, then double-click
-`play-desktop.bat`. It installs the pinned dependencies if needed.
+I use Python 3.14 on Windows. Put your original APK in the main folder as
+`nemo.apk` and double-click `play-desktop.bat`. It installs what it needs
+the first time.
 
-Alternatively, from the snapshot root:
+Or, from the main folder:
 
 ```powershell
 python -m pip install --target desktop/.deps -r desktop/requirements-graphics.txt
 python desktop/play.py
 ```
 
-Add `--fullscreen` to the last command to start fullscreen.
+Add `--fullscreen` to the last line to start in fullscreen.
 
-### Linux: proposed developer steps, not verified
+### Linux (not tested yet)
 
-No Linux distribution, packaged build or gameplay run has been validated.
-These are exploratory launch steps for a supplied desktop-source snapshot:
+I haven't run it on Linux yet, but these steps should be close:
 
 ```sh
 python3 -m venv .venv
@@ -132,48 +123,42 @@ python -m pip install -r desktop/requirements-graphics.txt
 python desktop/play.py
 ```
 
-Put the original `nemo.apk` at the snapshot root first. A graphical desktop,
-working OpenGL compatibility driver, GLFW support and Python Tk support for
-text input are required. Distribution-specific packages, audio and display
-behavior still need testing. There is no verified Linux installer.
+Put the original `nemo.apk` in the main folder first. You'll need a desktop
+with OpenGL working, GLFW, and Python's Tk for typing. Sound, screens and
+what packages your distro needs are all still untested.
 
-## Known limitations and performance
+## Known problems
 
-- **It is slow.** A measured Windows reef scene improved from roughly 2 FPS to
-  3.27 FPS after a timer fix. This remains below comfortable gameplay speed.
-  Frame rate varies with the scene and computer; this is not a benchmark
-  promise for other machines or Linux.
-- Loading can take several minutes. One Windows check including startup and
-  120 original frame callbacks took about four minutes.
-- Extended gameplay and later screens remain unverified; further crashes
-  and compatibility problems may remain.
-- Daily rewards previously crashed when the reconstructed server awarded
-  XP without a displayable reward. The corrected developer build supplies
-  supported currencies and rejects taps after the day's allowance is used.
-  Older test builds may still contain that bug.
-- Sound effects use the original assets, but the original APK has no
-  background music files. Desktop background-music restoration is not
-  verified. The [Android patcher's music setup](PATCHING.md#3-download-the-original-music-required)
-  is a separate Android workflow.
-- The public Android server's feature list is not a claim that those features
-  have all been tested in this desktop client.
+- **It's slow.** One reef scene went from about 2 FPS to 3.27 FPS after a
+  fix, but that's still too slow to play comfortably. It'll vary with the
+  scene and your computer.
+- Loading can take several minutes. One test, from starting up to the game's
+  first 120 frames, took about four minutes.
+- I haven't played far into the game on desktop yet, so expect crashes and
+  other problems further in.
+- Older test builds can still crash on the daily bonus. Use the latest build.
+- Sound effects work, but there's no background music yet. The
+  [music step for Android](PATCHING.md#3-download-the-original-music-required)
+  doesn't apply to the desktop version.
+- Just because something works on the Android server doesn't mean I've
+  tested it on desktop yet.
 
-## Report a desktop bug
+## Reporting a desktop bug
 
-Use [GitHub Issues](https://github.com/lozza/nemos-reef-revival/issues)
-or the project's dedicated desktop-prototype Discord channel once available.
-Include the platform, test-build date, exact steps, the last screen or button,
-and a screenshot or the error text. For performance reports, include the
-scene and approximate frame rate.
+Post in the desktop-prototype channel on the
+[Discord](https://discord.gg/7AwCpfSRV), or open a
+[GitHub issue](https://github.com/lozza/nemos-reef-revival/issues). Say
+which build you're on (its date), what you did, the last screen or button,
+and add a screenshot or the error. If it's about speed, say which scene and
+roughly how many FPS.
 
-Packaged Windows reports are normally here:
+On the Windows test build, these files help:
 
 - `%LOCALAPPDATA%\NemosReef\work\play\client-session.json`
-- `%LOCALAPPDATA%\NemosReef\work\launch-error.txt` after a reported failure
+- `%LOCALAPPDATA%\NemosReef\work\launch-error.txt` (if it crashed on start)
 
-Review logs before sharing them: they can contain player identifiers,
-signatures and private server addresses. Do not post account/save databases,
-the original APK or music files in public bug reports.
+Check them before you share them, as they can include your player ID and your
+home network address. Don't post your save, the APK or music files publicly.
 
 [Android setup](PATCHING.md) · [Android/server status](STATUS.md) ·
-[Project Discord](https://discord.gg/mseaKJb5G)
+[Project Discord](https://discord.gg/7AwCpfSRV)

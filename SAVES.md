@@ -4,83 +4,85 @@
 
 ## Where is my save?
 
-| Server setup | Location |
+| How you run the server | Where your save is |
 |---|---|
-| Windows launcher | `server/data/nemo.db` in the project folder |
-| Default Docker Compose | `nemo.db` inside Docker volume `nemos-reef_reef-data` |
-| Docker with your own shared folder | `nemo.db` inside the data folder you chose |
+| Windows (`start-server.bat`) | `server/data/nemo.db` in your Nemo folder |
+| Docker (normal setup) | `nemo.db` in the Docker volume `nemos-reef_reef-data` |
+| Docker with your own shared folder | `nemo.db` in the data folder you picked |
 
-The database holds all players, reefs and friendships on that server.
-`requests.log` is a diagnostic log, not the reef database.
+`nemo.db` holds every player, reef and friend on that server. `requests.log`
+next to it is just a log, not your reef.
 
-Keep the phone's app data and your APK signing setup too: the phone needs its
-existing player identity to reconnect to the saved reef. A database backup
-does not replace those.
+Your tablet matters too. The game on it remembers who you are, so it can find
+your reef again. Backing up `nemo.db` doesn't back that up, so **never
+uninstall the game or clear its data**, and keep the same patching setup.
 
 ## Back up
 
-Stop the server before copying its database. Keep dated copies somewhere
-separate from the server. Check the copy exists and is not empty before restarting.
+Always stop the server before copying your save. Keep dated copies somewhere
+other than the server itself, and check the copy isn't empty before you
+start the server again.
 
-**Windows:** close the server window, copy the entire `server/data` folder
-to your backup location, then start the server again.
+**Windows:** close the black server window, copy the whole `server/data`
+folder somewhere safe, then start the server again.
 
-**Docker shared folder:** stop the game stack, copy the data folder to your
-backup location, then start the stack again.
+**Docker with a shared folder:** stop the stack, copy the data folder
+somewhere safe, then start the stack again.
 
-**Docker-managed volume:** stop the game stack in Portainer/OMV. From a
-terminal with Docker access on that host, run the following in your backup
-folder. Use a new filename for each backup:
+**Docker (normal setup):** stop the stack in Portainer or OMV. Then open a
+terminal on the Docker machine, go to your backup folder, and run this. Use
+a new file name each time:
 
 ```sh
 docker run --rm --entrypoint cat --mount type=volume,source=nemos-reef_reef-data,target=/data,readonly ghcr.io/lozza/nemos-reef-revival:latest /data/nemo.db > nemo-backup.db
 ```
 
-Check the command succeeded and the file is not empty, then start the stack.
+Check it worked and the file isn't empty, then start the stack again.
 
-Do not delete the save volume or use `docker compose down -v`: that removes
-the default Docker saves. Only one server should write to a database at a time.
+⚠️ Don't delete the volume, and never run `docker compose down -v`. That
+wipes your saves. Only ever run one server on the same save at a time.
 
 ## Move from a Docker volume to a shared folder
 
-1. Stop the old game stack and back up its database using the command above.
-2. Prepare your new data folder using [Shared folders](SHARES.md).
-3. Copy the backup into that data folder, naming it **nemo.db**.
-   Stop if that folder already has a database; preserve both before deciding
-   which save to use.
-4. Give the copied file ownership `10001:10001`. With sudo, use
+1. Stop the old stack and back up your save with the command above.
+2. Set up your new data folder using [Shared folders](SHARES.md).
+3. Copy the backup into the new data folder and name it **nemo.db**.
+   If there's already a `nemo.db` there, stop, and keep both safe until
+   you've worked out which one you want.
+4. Give the copied file the right owner, `10001:10001`. With sudo:
    `sudo chown 10001:10001 /your/data/path/nemo.db`.
-   Without sudo, rerun the temporary helper from the shared-folder guide,
-   changing its command to:
+   Without sudo, run the setup helper from the shared folders guide again,
+   but change its command to:
    `chown 10001:10001 /data /data/nemo.db && echo 'Nemo data folder ready'`.
-5. Deploy the shared-folder Compose file using your new paths.
+5. Deploy the shared-folder Compose file with your new paths.
 
-Keep the old volume and backup until you have checked your reef in the game.
-Do not run the old and new stacks together.
+Keep the old volume and your backup until you've checked your reef in the
+game. Don't run the old and new stacks at the same time.
 
 ## Move from Windows to Docker
 
-1. Stop the Windows server and back up its entire `server/data` folder.
-2. Set up Docker with [your own shared folder](SHARES.md), but leave the
-   game server stopped until the save is copied.
-3. Copy `nemo.db` from the backup into the new data folder.
-4. Give that file ownership `10001:10001`, as described above.
-5. Start Docker and check its health page.
-6. If the server address changed, [patch the APK](PATCHING.md) for the new
-   address and install it as an update, keeping the existing app data.
+1. Close the Windows server and back up the whole `server/data` folder.
+2. Set up Docker with [your own shared folder](SHARES.md), but don't start
+   the game server yet.
+3. Copy `nemo.db` from your backup into the new data folder.
+4. Give it the owner `10001:10001`, the same as above.
+5. Start Docker and check the health page.
+6. If the server's address has changed, [patch the APK](PATCHING.md) for the
+   new address and install it over the top. Don't uninstall the old one.
 
-Keep the original backup. A fresh empty reef can mean the new server is reading
-a different database or the phone is using a different player identity.
+Keep your original backup. If your reef looks brand new afterwards, either
+the server is reading the wrong save, or the game on your tablet has lost
+track of who you are.
 
 ## Restore a backup
 
-Stop the server. Preserve its current data folder/database separately, then
-copy the chosen backup into the save location from the table above as
-`nemo.db`. For Docker shared folders, check ownership as described above.
+Stop the server. Copy its current save somewhere safe first, then copy the
+backup you want into the save location from the table above, named
+`nemo.db`. For a Docker shared folder, set the owner again as above.
 
-To restore into the default Docker volume, put the backup in a temporary
-folder on the Docker host. With the game stack stopped, deploy the helper
-below as a separate temporary stack. Replace the backup's source path:
+To restore into the normal Docker volume, put your backup in a folder on the
+Docker machine. With the game stack stopped, deploy this as a separate,
+temporary stack, changing the backup's `source:` path:
 
 ```yaml
 name: nemo-save-restore
@@ -108,24 +110,23 @@ volumes:
     name: nemos-reef_reef-data
 ```
 
-This refuses to overwrite an existing database. If one exists, preserve it
-and move it out of the volume first using your volume-management tool; do not
-delete it blindly. Wait for the helper to exit successfully, remove its stack,
-then start the game stack.
+It won't overwrite a save that's already in the volume. If there is one,
+move it out first (keep it, don't just delete it). Once the helper has
+finished without errors, remove its stack and start the game stack again.
 
 ## Update the server
 
 Back up first.
 
-- **Portainer:** open the stack, choose **Update the stack**, enable
+- **Portainer:** open the stack, click **Update the stack**, turn on
   **Re-pull image**, then deploy.
-- **OMV Compose:** pull the image, then choose **Up**.
+- **OMV Compose:** pull the image, then click **Up**.
 - **Docker terminal:** run `docker compose pull`, then `docker compose up -d`
-  from your Compose folder.
-- **Windows:** extract a fresh source ZIP into a new folder, close the old
-  server, then copy the original `nemo.apk` and `server/data` folder into
-  the new project before starting it. Keep the old folder as a backup.
-  Keep your original patching folder/signing setup if patching again.
+  in your Compose folder.
+- **Windows:** extract the new ZIP into a new folder and close the old server.
+  Copy your `nemo.apk` and the `server/data` folder from the old folder into
+  the new one, then start it. Keep the old folder as a backup, and keep your
+  patching setup in case you need to patch again.
 
-Ordinary server updates do not require patching the APK again unless the
-server address changes or the update specifically requires a client change.
+You don't need to patch the APK again after a normal update, unless the
+server's address changed or the update notes say so.

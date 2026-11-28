@@ -2,126 +2,128 @@
 
 [All guides](README.md) · [Open the website](https://nemos-reef-revival.pages.dev/)
 
-The website is deployed from the `main` branch through Cloudflare Pages.
-Before launch, visitors see a holding page; the owner can preview the main site
-using a server-checked password at `/owner`.
+The website goes live from the `main` branch through Cloudflare Pages.
+Until launch, visitors see a countdown page. I can preview the full site by
+logging in at `/owner`.
 
 ## Edit the website
 
-- `public/index.html`: homepage content, guide links and community invite.
-- `public/styles.css`: layout, typography, responsive rules and wave buttons.
-- `public/reef-hero-hd.jpg`: the 2048 × 768 shared desktop backdrop, exported at high JPEG quality.
-- `public/reef-world.jpg`: the tall shared mobile backdrop, also used inside the community panel.
-- `public/discord-mascot.png`: the existing Discord artwork and browser-tab icon.
-- `public/logo.png`: the approved white and orange project wordmark used in the header and footer.
+- `public/index.html`: homepage text, guide links and the Discord invite.
+- `public/styles.css`: layout, fonts, mobile layout and the wave buttons.
+- `public/reef-hero-hd.jpg`: the 2048 × 768 desktop background, saved at high JPEG quality.
+- `public/reef-world.jpg`: the tall mobile background, also used behind the Discord section.
+- `public/discord-mascot.png`: the Discord artwork, also used as the browser tab icon.
+- `public/logo.png`: the white and orange logo in the header and footer.
 - `public/server-illustration.svg`, `public/pc-illustration.svg` and
-  `public/phone-illustration.svg`: setup illustrations.
-- `public/fonts/fredoka.woff2`: locally hosted display font. Its SIL Open
-  Font License is included in `public/fonts/OFL.txt`.
+  `public/phone-illustration.svg`: the setup pictures.
+- `public/fonts/fredoka.woff2`: the heading font, hosted on the site itself.
+  Its SIL Open Font License is in `public/fonts/OFL.txt`.
 
-The design follows the approved mockup based on the original game screenshots:
-blue popup frames, parchment panels, cyan setup cards and glossy green buttons.
-The reef artwork was generated separately; text, controls and responsive layouts
-are real HTML and CSS. The community panel uses the existing Discord mascot.
-One fixed background sits behind the entire page at each screen size, avoiding
-joins or repeated artwork at section boundaries. The hero adds no separate image.
+The design is based on the original game's look: blue pop-up frames,
+parchment panels, cyan setup cards and shiny green buttons. The reef artwork
+was made separately, and all the text and buttons are real HTML and CSS. The
+Discord section uses the Discord mascot. Each screen size has one fixed
+background behind the whole page, so there are no joins between sections.
+The top section doesn't have its own image.
 
-Only the `public` folder is published as the website. The homepage links to
-the setup guides on GitHub; edit those Markdown files to update the guides.
+Only the `public` folder goes on the website. The homepage links to the
+guides on GitHub, so to change a guide, edit its Markdown file.
 
-Wave buttons also respond to keyboard focus. Waves and hover movement are
-disabled when reduced motion is requested.
+The wave buttons also work with the keyboard. Waves and hover movement switch
+off for anyone who has reduced motion turned on.
 
 ## Cloudflare Pages build settings
 
-For the Pages project named `nemos-reef-revival`, use:
+For the Pages project `nemos-reef-revival`:
 
 | Setting | Value |
 |---|---|
 | Production branch | `main` |
 | Framework preset | None |
 | Root directory | Repository root |
-| Build command | Leave empty; no build step is needed |
+| Build command | Leave empty, there's no build step |
 | Build output directory | `public` |
 
-Commits to `main` trigger the connected deployment. Check the Cloudflare
-Pages build result on the commit before sharing a new version.
+Every commit to `main` deploys the site. Check the Cloudflare Pages build
+finished before sharing a new version.
 
-The existing `wrangler.jsonc` also protects the earlier Workers address.
-It invokes the same Worker before serving assets. Pages uses advanced mode
-via `public/_worker.js`, so the dashboard settings above stay the same.
+`wrangler.jsonc` also covers the old Workers address, running the same Worker
+before serving files. Pages runs in advanced mode through `public/_worker.js`,
+so the dashboard settings above don't change.
 
 ## Launch countdown and owner preview
 
-The launch is set for **5 December 2026 at 10:00 UK time (10:00 UTC)**.
+The launch is **5 December 2026 at 10:00 UK time (10:00 UTC)**.
 
-- `public/launch.html`, `launch.css`, `launch.js`: public holding page and countdown.
-- `public/_worker.js`: server-side gate, password form, login/logout and launch time.
-- `public/index.html`: the existing main website, served after login or launch.
-- `public/_routes.json`: routes every request through the gate on Pages.
-- `public/.assetsignore`: keeps Worker source out of Workers static assets.
+- `public/launch.html`, `launch.css`, `launch.js`: the countdown page.
+- `public/_worker.js`: the gate, password form, login and logout, and the launch time.
+- `public/index.html`: the main website, shown after you log in or after launch.
+- `public/_routes.json`: sends every request through the gate on Pages.
+- `public/.assetsignore`: keeps the Worker code out of the public files.
 
-Set `LAUNCH_AT` at the top of `public/_worker.js` to an ISO 8601 date including
-its offset, or set the Cloudflare runtime variable `LAUNCH_AT`. For example,
-`2026-11-07T18:00:00+00:00` is 18:00 UK time on that date. That is an example,
-not an agreed launch date. `null` means no launch date has been announced.
-The countdown uses the server clock and displays the launch in UK time.
-At the launch instant, the main site becomes public automatically. Visitors
-who already have the countdown open are redirected to the main website.
+To change the launch time, set `LAUNCH_AT` at the top of `public/_worker.js`
+to an ISO 8601 date with its time zone offset, or set a Cloudflare variable
+called `LAUNCH_AT`. For example, `2026-11-07T18:00:00+00:00` is 6pm UK time
+on that day (just an example). `null` means no launch date yet. The
+countdown uses the server's clock and shows UK time. When the time comes, the
+main site goes public by itself, and anyone already on the countdown page
+gets sent to it.
 
-Open `/owner` and use the generated owner password. Successful login stores
-a derived bearer token in a Secure, HttpOnly, SameSite=Strict cookie for eight
-hours. `/coming-soon` lets the owner inspect the countdown while signed in;
-the preview banner also includes logout. Responses containing the main page
-are not cached, so a preview cannot leak through a shared cache. Direct
-`/index.html` access is gated too.
+Go to `/owner` and enter the owner password. Logging in keeps you signed in
+for eight hours (with a Secure, HttpOnly, SameSite=Strict cookie holding a
+token made from the password). While signed in, `/coming-soon` shows you the
+countdown, and the preview banner has a logout button. The main page is never
+cached, so the preview can't leak out through a shared cache. Going straight
+to `/index.html` is blocked too.
 
-Only SHA-256 verifiers are committed. The password is randomly generated with
-192 bits of entropy; do not replace it with a short or memorable password.
-To rotate it, generate a new password with `secrets.token_urlsafe(24)` in
-Python. `PASSWORD_HASH` is SHA-256(password). `SESSION_HASH` is
-SHA-256(SHA-256("nrr-preview-session:" + password).hexdigest()). Update both
-constants together; this invalidates old logins. Keep the password out of
-GitHub commits and issues. No paid service or separate account is required.
+Only SHA-256 hashes of the password are in the repo. The password is random,
+with 192 bits of entropy, so don't swap it for something short or easy to
+guess. To change it, make a new one in Python with
+`secrets.token_urlsafe(24)`. `PASSWORD_HASH` is SHA-256(password), and
+`SESSION_HASH` is SHA-256(SHA-256("nrr-preview-session:" + password).hexdigest()).
+Change both together. That logs out any old sessions. Never put the password
+in a commit or an issue. You don't need a paid service or any extra account.
 
-This gates the website, not the already-public GitHub source and guides.
+This only hides the website. The GitHub code and guides are already public.
 
-## Local verification
+## Testing locally
 
-Run `node tests/website-launch.mjs` from the repository root. It covers
-anonymous requests, direct main-page access, valid/invalid logins, cookie
-handling, logout, launch boundaries, cross-origin form rejection and HEAD.
-Use `npx wrangler pages dev public` for a full local Cloudflare preview.
-A static Python server skips authentication and must not be used to test it.
+Run `node tests/website-launch.mjs` from the main folder. It tests visiting
+without logging in, going straight to the main page, right and wrong
+passwords, cookies, logging out, the exact launch time, blocking forms from
+other sites, and HEAD requests. For a full local Cloudflare preview, use
+`npx wrangler pages dev public`. A plain Python web server skips the login
+completely, so don't use one to test it.
 
 ## Discord invite
 
-The website uses [this community invite](https://discord.gg/7AwCpfSRV).
+The website uses [this Discord invite](https://discord.gg/7AwCpfSRV).
 
-To replace it, update the Discord links in `public/index.html` and `public/launch.html`.
-Existing invites can be managed in Discord under **Server Settings → Invites**.
+To change it, update the Discord links in `public/index.html` and
+`public/launch.html`. You can manage invites in Discord under
+**Server Settings → Invites**.
 
+## How it looks on Google
 
-## Google Search appearance
+The countdown and the main page both tell Google the site's name is
+**Nemo's Reef Revival** (using WebSite microdata and `og:site_name`).
+Microdata works with the strict Content Security Policy, with no inline
+scripts. Both point to the main pages.dev address, even when opened through
+the old Workers address or another route.
 
-The public countdown and main page both declare the site name as **Nemo's
-Reef Revival** using WebSite microdata and `og:site_name`. Microdata works
-with the existing strict Content Security Policy without inline scripts.
-Both use the canonical homepage URL on pages.dev, including when served by
-the legacy Workers address or an alternate HTML route.
+The countdown's title mentions the 5 December launch, and its description
+explains it's a fan revival for Windows and Linux. The note on the page says
+the same. The main page has its own title and description that won't go out
+of date.
 
-The countdown title announces the 5 December launch and the description
-explains the Windows/Linux fan revival. The visible note supports the same
-facts. The main page has its own evergreen title and description.
+`public/favicon-96.png` is the Discord mascot at 96x96, and
+`public/apple-touch-icon.png` is the 180x180 version. Keep the favicon's
+address the same so Google keeps linking it to the site. These, plus
+`robots.txt` and `sitemap.xml`, can be seen before launch. The sitemap only
+lists the public homepage. The owner preview stays behind the password and
+hidden from search.
 
-`public/favicon-96.png` is a 96x96 PNG export of the existing Discord mascot;
-`public/apple-touch-icon.png` is the 180x180 export. Keep the favicon URL
-stable so crawlers can associate it with the site. These and `robots.txt`
-and `sitemap.xml` are public assets allowed through the pre-launch gate.
-The sitemap lists only the canonical public homepage; owner preview remains
-password-protected and noindexed.
-
-Run `node --test tests/website-*.mjs` after changing metadata or crawl routes.
-After publishing, inspect the homepage in Google Search Console and request
-indexing from a verified property. Google chooses the final site name,
-title, description and favicon; updates can take days or weeks to appear.
+Run `node --test tests/website-*.mjs` after changing anything for search or
+the routes. After publishing, check the homepage in Google Search Console and
+request indexing. Google decides the final name, title, description and icon,
+and changes can take days or weeks to show.

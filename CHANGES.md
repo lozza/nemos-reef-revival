@@ -2,128 +2,130 @@
 
 [All guides](README.md) · [Game status](STATUS.md)
 
-Nemo's Reef Revival uses the Android 1.8.1 game with a replacement server.
-These are the changes we've made to how it plays and runs.
+Nemo's Reef Revival uses the Android 1.8.1 game with a new server. These are
+the changes I've made to how it plays and runs.
 
 ## Fish stay visible when you zoom out
 
-Small ambient fish no longer fade away when you zoom out. You can see them
-swimming around while viewing the whole reef.
+Small background fish don't fade away any more when you zoom out, so you can
+watch them swim around while you look at your whole reef.
 
-This is part of the APK patcher. It changes the small fish's visibility, not
-the number of fish in your reef.
+This comes with the APK patch. It only changes whether you can see them, not
+how many fish are in your reef.
 
 ## Pearls you can earn every day
 
-Real-money pearl purchases are unavailable. To give players a reliable way
-to earn pearls, the **third and final daily reward tap always gives pearls**.
+You can't buy pearls with real money any more. So that everyone has a steady
+way to get them, the **third and last daily reward tap always gives pearls**.
 
-The guaranteed amount is **2 pearls, plus 1 for every 10 player levels**:
+You get **2 pearls, plus 1 more for every 10 levels**:
 
-| Player level | Pearls on the final daily tap |
+| Player level | Pearls on the last daily tap |
 |---|---|
 | 1–9 | 2 |
 | 10–19 | 3 |
 | 20–29 | 4 |
 | 30–39 | 5 |
 
-The first two taps can also give pearls, alongside sand dollars or algae.
-Complete all three taps to receive the guaranteed pearl reward.
+The first two taps can give pearls too, or sand dollars or algae. Do all
+three taps to get the guaranteed pearls.
 
-Daily taps do not award XP: the original daily-reward screen cannot display
-an XP-only result safely. Its old XP chance now awards algae instead. An extra
-claim after the three daily rewards is rejected without changing your balance.
+Daily taps don't give XP any more, because the original screen crashes on an
+XP-only reward. You get algae instead. Trying to claim again after your three
+taps does nothing.
 
-The ad-funded extra tap and the pearl-spending “get everything” option are
-hidden. The three normal daily taps remain available. In-game pearl prices
-and spending still apply.
+The "watch an ad for an extra tap" button and the "get everything" pearl
+option are hidden. The three normal taps are still there, and things still
+cost the same number of pearls in the game.
 
 ## Spend sand dollars on algae
 
-From level 6, the algae shop offers packs bought with sand dollars. Each pack
-contains **20 × your level** algae and costs **40 × your level** sand dollars.
-You can buy up to **three packs per account each day**; the limit resets at
-midnight UTC. Exchanges award no XP or pearls.
+From level 6, the algae shop sells packs for sand dollars. Each pack has
+**20 × your level** algae and costs **40 × your level** sand dollars. You can
+buy up to **three packs a day**, and that resets at midnight UTC. Packs don't
+give XP or pearls.
 
-Exchange offers require the latest APK patch as well as the server update.
-The patch fixes the original screen's hardcoded pearl-balance check. Offers
-remain hidden on older patched APKs.
+You need the latest server **and** the latest APK patch for this. The patch
+fixes a check in the original screen that only looked at pearls. On an older
+patched APK, the packs just won't show up.
 
-## Mystery seeds take less waiting
+## Mystery seeds are quicker
 
 Mystery, Enigmatic and Extraordinary Seeds now take **45 minutes, 1 hour and
-15 minutes** to grow, with **180, 450 and 30 algae** needed across three feeds.
-Their rare chances are **25%, 75% and 100%**. After four non-rare Mystery Seed
-results in a row, the next Mystery Seed guarantees a rare plant.
+15 minutes** to grow, and need **180, 450 and 30 algae** across their three
+feeds. Their chance of a rare plant is **25%, 75% and 100%**. If you get four
+ordinary plants from Mystery Seeds in a row, the next one is guaranteed rare.
 
-Existing plants keep their identity and paid feeding stages. The server also
-recovers missed seed-quest progress when a saved plant contains evidence of
-the seed it grew from; an ornamental plant still cannot count as a rare one.
+Plants you already have stay the same, and you keep the feeds you've paid for.
+If one of your plants grew from a seed but the seed quest didn't count it,
+the server now catches that up. An ornamental plant still won't count as a
+rare one.
 
-## A reef you can grow without purchases
+## A reef you can grow without buying anything
 
-Nursery growth now needs at most **25 × the plant's unlock level algae** and
-takes at most **one hour** across its feeding stages. Cheaper or quicker plants
-stay cheaper or quicker. Slow producers give larger harvests and wait at most
-four hours. For example, Bamboo Coral gives 240 algae every four hours rather
-than 50 each day. The short starter harvests remain available.
+Growing a Nursery plant now costs at most **25 × its unlock level** in algae,
+and takes at most **one hour** in total. Plants that were already cheaper or
+quicker stay that way. Slow plants give bigger harvests and wait at most four
+hours. For example, Bamboo Coral now gives 240 algae every four hours instead
+of 50 a day. The quick starter plants are unchanged.
 
-Main-story and Tank Gang milestones from level 6 award **two to four pearls**.
-Level-ups give at least one pearl, or three at multiples of five. Rare-fish
-feeding costs cap at **250 algae per pearl produced**, with waits capped at
-24 hours. The recurring premium rare-seed sales prompt is disabled.
+From level 6, main story and Tank Gang quests give **two to four pearls**.
+Every level-up gives at least one pearl, or three at every fifth level. Rare
+fish cost at most **250 algae for each pearl** they give, and never take more
+than 24 hours. The pop-up that kept trying to sell you a premium rare seed is
+gone.
 
-Existing saves keep their plants, balances and quest progress. Completed
-eligible story milestones receive the added pearl bonus once on reconnecting.
-Past XP and resource rewards are not paid again.
+Your save keeps its plants, balances and quest progress. If you'd already
+finished story quests that now give pearls, you get those pearls once next
+time you connect. Old XP and rewards aren't paid out again.
 
-See [Revival economy](ECONOMY.md) for prices, limits and the host setting for
-using the previous economy, or [balance examples](BALANCE.md) for the numbers.
-These settings are a first balance pass and will need longer-term play feedback.
+See [Revival economy](ECONOMY.md) for prices, limits and how to switch back to
+the old economy, or [balance examples](BALANCE.md) for the numbers. This is a
+first go at the balance, and I'll keep adjusting it as people play.
 
 ## Events come back
 
-Seasonal events return each year around Christmas, Halloween, Valentine's
-Day and Easter. Other time events rotate on weekends, from Friday to Monday,
-for players at level 6 or above. Event timing is handled by the replacement
-server rather than the old live-service calendar.
+Seasonal events come back every year around Christmas, Halloween,
+Valentine's Day and Easter. Other events take turns on weekends, Friday to
+Monday, for players at level 6 and up. The server handles the dates now,
+since the old online calendar is gone.
 
 ## Your server, your reef
 
-You can run the server on Windows, Docker or a NAS, and keep your save files
-yourself. Friends are added by their player name and must be using the same
-server. There is no shared official player network.
+You can run the server on Windows, Docker or a NAS, and your save stays with
+you. Friends are added by player name and need to be on the same server.
+There's no shared online network of players.
 
 ## Fixes for the patched game
 
-- **Settings:** fixed a crash when opening Settings while connected to a server
-  by IP address.
-- **Saving on newer Android versions:** the patched game uses its internal app
-  storage for login details and caches, avoiding the old external-storage path.
-- **Texture compatibility:** the patcher adds PNG copies of textures for
-  devices that cannot use the original PowerVR format.
-- **Large event task windows:** events with more than two objectives use the
-  regular quest card. This fixes the crash after the opening conversation in
-  “Let's go to the beach!” and keeps all objectives and rewards.
+- **Settings:** fixed a crash when opening Settings while connected to a
+  server by IP address.
+- **Saving on newer Android:** the game now keeps its login details and
+  cache in its own app storage, instead of the old shared storage.
+- **Graphics on more tablets:** the patcher adds PNG copies of the textures
+  for tablets that can't read the original PowerVR format.
+- **Big event task windows:** events with more than two goals now use the
+  normal quest card. That fixes the crash after the opening chat in
+  “Let's go to the beach!”, and you still get every goal and reward.
 
-You can also add your own music files when patching; see
+You can also add your own music when patching. See
 [patcher options](DEVELOPMENT.md#patcher-options).
 
 ## What to update
 
-Fish visibility and Android compatibility fixes are included when you
-[patch the APK](PATCHING.md). An older patched APK needs to be patched again
-to pick up those changes; keep your app data when installing the update.
+The fish change and the Android fixes come with the
+[APK patch](PATCHING.md). If your APK was patched before these changes, patch
+it again and install it over the top, without uninstalling.
 
-Production, growth costs, pearl rewards, seed settings, event schedules and quest fixes come from the
-server and work with both Windows and Docker. Those changes do not need another
-APK patch. The algae exchange also needs the updated APK patch described above.
+Harvests, growing costs, pearl rewards, seeds, events and quest fixes all
+come from the server, so they work on Windows and Docker without patching
+again. The algae exchange is the exception: it needs the new APK patch too.
 
-## About the reconstruction
+## About the rebuild
 
-The original server is gone, so parts of its economy and progression have been
-rebuilt from the information available. Some prices, timers and rewards may
-differ from the original. That reconstruction is separate from the deliberate
-changes listed above.
+The original server is long gone, so parts of the economy and progression
+have been rebuilt from what information is out there. Some prices, timers and
+rewards might not match the original exactly. That's separate from the
+changes listed above, which are on purpose.
 
-For features that are still missing or imperfect, see [Game status](STATUS.md).
+For what's still missing or not quite right, see [Game status](STATUS.md).

@@ -2,58 +2,60 @@
 
 [All guides](README.md) · [Docker setup](DOCKER.md)
 
-Optional: use this if you want saved reefs in a folder you can browse on your
-server. The default Docker setup already saves progress in a Docker-managed volume.
+This is optional. Use it if you want your reefs saved in a folder you can
+see on your NAS or server. The normal Docker setup already saves everything
+for you in a Docker volume.
 
-**Already playing with the default setup?**
-[Move your existing save first](SAVES.md#move-from-a-docker-volume-to-a-shared-folder).
-Changing the Compose paths alone will not move it.
+**Already playing on the normal setup?**
+[Move your save first](SAVES.md#move-from-a-docker-volume-to-a-shared-folder).
+Just changing the paths won't bring your reef with it.
 
 ## 1. Choose a folder on your Docker host
 
-Create a folder on your NAS or server. For example:
+Make a folder on your NAS or server, for example:
 
 ```text
 /media/nemo/
-  nemo.apk       original Android 1.8.1 APK
-  data/          folder for accounts, reefs and logs
+  nemo.apk       your original Android 1.8.1 APK
+  data/          where your reefs get saved
 ```
 
-Your own share may use a completely different path. On OMV, find it under
-**Storage → Shared Folders**. Use the absolute path on the Docker host,
-not a Windows network address such as `\\NAS\share`.
+Your path will probably be different. On OMV, you'll find it under
+**Storage → Shared Folders**. Use the path on the server itself, starting
+with `/`. A Windows network address like `\\NAS\share` won't work.
 
 Use **[compose.shares.yaml](compose.shares.yaml)**
-([raw copy](https://raw.githubusercontent.com/lozza/nemos-reef-revival/main/compose.shares.yaml)).
-Change **both `source:` paths**:
+([raw copy](https://raw.githubusercontent.com/lozza/nemos-reef-revival/main/compose.shares.yaml))
+and change **both `source:` lines**:
 
-| What | Example source on your server | Target inside the container |
+| What | Example path on your server | Inside the container (don't change) |
 |---|---|---|
-| Original APK file | `/media/nemo/nemo.apk` | `/game/nemo.apk` |
+| Your APK | `/media/nemo/nemo.apk` | `/game/nemo.apk` |
 | Save folder | `/media/nemo/data` | `/data` |
 
-Keep both targets unchanged. If your folder is
-`/srv/storage/appdata/nemo`, the sources become
-`/srv/storage/appdata/nemo/nemo.apk` and `/srv/storage/appdata/nemo/data`.
+For example, if your folder is `/srv/storage/appdata/nemo`, the two
+`source:` lines become `/srv/storage/appdata/nemo/nemo.apk` and
+`/srv/storage/appdata/nemo/data`.
 
-The APK's `read_only: true` means “read but do not change”; `:ro` means the
-same thing in Docker's shorter syntax. The save folder must stay writable.
+`read_only: true` (or `:ro`) means the server can read the APK but not change
+it. The save folder has to stay writable.
 
 ## 2. Allow the server to save
 
-The container runs as user/group **10001:10001**. On Linux, its data folder
-must be writable by that user.
+The server runs as user and group **10001:10001**, so on Linux it needs
+permission to write to your data folder.
 
-**With sudo access**, run these on the Docker host, using your own data path:
+**If you have sudo**, run these on the server, using your own path:
 
 ```sh
 sudo mkdir -p /media/nemo/data
 sudo chown 10001:10001 /media/nemo/data
 ```
 
-**Without sudo access**, you can prepare a new folder through Portainer or
-OMV Compose. Deploy this as a separate, temporary stack named
-`nemo-folder-setup`. Change the path on the left of `:/data` to your data folder:
+**If you don't have sudo**, you can do it from Portainer or OMV Compose
+instead. Deploy this as a separate, temporary stack called
+`nemo-folder-setup`, changing the path on the left of `:/data` to your
+data folder:
 
 ```yaml
 name: nemo-folder-setup
@@ -70,21 +72,20 @@ services:
     restart: "no"
 ```
 
-The helper uses root briefly to set ownership of that folder. It has no
-published ports. **“Nemo data folder ready” and Exited (0) mean success.**
-You can then remove the temporary stack.
+It just sets the folder's owner and then stops. **If you see “Nemo data
+folder ready” and Exited (0), it worked.** You can delete that stack
+afterwards.
 
-This prepares the folder itself. If it already contains save files, those
-files must also be writable by 10001:10001; follow [save migration](SAVES.md)
-when copying an existing database.
+If the folder already has a save in it, that file needs the same owner. See
+[moving your save](SAVES.md) for how.
 
 ## 3. Deploy the game server
 
 Go back to [Docker setup, step 2](DOCKER.md#2-start-it) or
-[OMV setup, step 2](OMV.md#2-deploy) and deploy the edited
-`compose.shares.yaml` as your game stack.
+[OMV setup, step 2](OMV.md#2-deploy) and deploy your edited
+`compose.shares.yaml` instead of the normal Compose file.
 
-The shared-folder file replaces the default Compose file. It does not need
-a bottom-level `volumes: reef-data:` declaration.
+It replaces the normal file completely, so you don't need the
+`volumes: reef-data:` bit at the bottom.
 
 [Next: patch the APK](PATCHING.md) · [Back up this folder](SAVES.md)

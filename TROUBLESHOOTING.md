@@ -4,95 +4,98 @@
 
 ## Port is already allocated
 
-Another container or program is using the **host port**.
+Something else on the server is already using that port.
 
-In Portainer, open **Containers** and look at **Published Ports** to find what
-uses it. If it is an older Nemo stack, stop that old stack before deploying
-the replacement. Leave unrelated services running.
+In Portainer, go to **Containers** and check **Published Ports** to see what.
+If it's an old Nemo stack, stop that one first. Leave anything else alone.
 
-Otherwise choose an available host port. For example, **if 8081 is free**:
+Otherwise, pick a free port. For example, **if 8081 is free**:
 
 ```yaml
 ports:
   - "8081:8080"
 ```
 
-Change only the number on the **left**. Keep the container port on the right
-as 8080. Use the chosen port in both the health-check URL and the
-[APK patcher](PATCHING.md#4-make-the-patched-copy).
+Only change the number on the **left**. The right one always stays 8080.
+Then use your new number in the health check and when you
+[patch the APK](PATCHING.md#4-make-the-patched-copy).
 
 ## APK file not found or invalid mount
 
-The APK must exist on the **Docker host** at the exact `source:` path.
-Check it is a file, not a folder, and that the filename is not accidentally
-`nemo.apk.apk`.
+The APK has to be on the **Docker machine itself**, at exactly the path in
+`source:`. Check it's a file and not a folder, and that it isn't accidentally
+called `nemo.apk.apk`.
 
-Keep `target: /game/nemo.apk` unchanged. Use the original Android 1.8.1 APK.
-[Path examples](SHARES.md#1-choose-a-folder-on-your-docker-host).
+Leave `target: /game/nemo.apk` as it is, and use the original Android 1.8.1
+APK. [Path examples](SHARES.md#1-choose-a-folder-on-your-docker-host).
 
 ## Permission denied or unable to open database
 
-With shared-folder storage, the container's user/group 10001:10001 must be able
-to write the data folder and any existing `nemo.db`.
+If you're using a shared folder, the server (user and group 10001:10001)
+needs permission to write to it, and to any `nemo.db` already in it.
 [Set folder permissions](SHARES.md#2-allow-the-server-to-save).
 
-If SSH says **“appuser is not in the sudoers file”**, repeating `sudo` will
-not fix it. Use the temporary folder-setup stack in that guide if you manage
-Docker through Portainer or OMV.
+If SSH says **“appuser is not in the sudoers file”**, trying `sudo` again
+won't help. Use the temporary setup stack in that guide instead, through
+Portainer or OMV.
 
 ## The game cannot connect
 
-1. Keep the server running and the phone on the same home network.
-2. Open the server's `/healthz` address in the **phone's browser**.
-3. If it fails, check the server IP, host port, firewall and whether guest Wi-Fi
-   prevents devices from reaching each other. On Windows, allow Python on
-   **Private networks**.
-4. If the health page works but the game does not, check that the installed APK
-   was patched for that same IP and port. Patch again after an address change.
+1. Make sure the server is running and your tablet is on the same home Wi-Fi.
+2. Open the server's `/healthz` address in the **tablet's browser**.
+3. If that doesn't load, check the server's IP, the port, the firewall, and
+   that you're not on guest Wi-Fi (it often stops devices seeing each other).
+   On Windows, allow Python on **Private networks**.
+4. If the health page works but the game doesn't, your APK was probably
+   patched for a different IP or port. Patch it again with the right one.
 
-Use the server computer's LAN IP, not `localhost`, `0.0.0.0`, the container
-IP or the patching laptop's IP when Docker runs elsewhere.
+Use the server computer's IP on your home network. `localhost`, `0.0.0.0`,
+the container's IP, or your laptop's IP (if Docker is on another machine)
+won't work.
 
 ## Android will not install the APK
 
-Check the patcher finished with **wrote signed nemo-private.apk**, and that
-the device supports 32-bit apps.
+Check the patcher ended with **wrote signed nemo-private.apk**, and that your
+tablet can run 32-bit apps.
 
-If Android reports a conflicting package or signature, the installed copy may
-have a different signing key. For an existing player, preserve app data and
-reuse the original signing setup. Uninstalling or clearing app data can lose
-the device's player identity.
+If Android says the package conflicts, the game on your tablet was signed
+with a different key. **If you've already got a reef, don't uninstall it or
+clear its data**, as you could lose your reef. Patch again using your
+original patching setup instead.
 
-For a first installation with no progress to keep, an incompatible old copy
-may need removing before the newly signed copy can install.
+If you're installing for the first time and have nothing to lose, you may
+need to uninstall the old copy first.
 
 ## Python or Java is not recognised
 
-Close and reopen Command Prompt after installing. Check
-`python --version` and `java -version`. If either command fails, fix that
-program's installation/PATH before running the patcher again.
+Close Command Prompt and open it again after installing. Then try
+`python --version` and `java -version`. If either one doesn't work,
+reinstall it (for Python, tick **Add python.exe to PATH**) before patching
+again.
 
 ## Image download says denied
 
-The image is intended to be public:
+The image is public, so you shouldn't need to log in:
 [container package](https://github.com/users/lozza/packages/container/package/nemos-reef-revival).
 
-Check the image name is `ghcr.io/lozza/nemos-reef-revival:latest`.
-Remove stale registry credentials in your container manager and retry.
-Users should not need a GitHub token to pull this public image.
+Check the image name is exactly `ghcr.io/lozza/nemos-reef-revival:latest`.
+If your container manager has old GitHub login details saved, remove them and
+try again. You don't need a GitHub token.
 
 ## My reef looks new after moving or updating
 
-Stop and preserve both old and new databases. Check the
-[save locations](SAVES.md#where-is-my-save) and confirm the phone still has
-its original app data. Changing a volume path does not copy an existing save.
+Stop the server and keep copies of both the old and new saves. Check
+[where your save should be](SAVES.md#where-is-my-save), and that you haven't
+uninstalled the game or cleared its data on your tablet. Changing a Docker
+path doesn't move your save for you.
 
 ## Reporting a game problem
 
-Include what you did, what you expected, what happened, and your server version.
-Server logs are in `requests.log` next to `nemo.db`.
-Container logs are also available in Portainer/OMV, or with
+Say what you did, what you expected, what happened instead, and which server
+version you're on. The server log is `requests.log`, next to `nemo.db`.
+You can also see the logs in Portainer or OMV, or with
 `docker compose logs --tail=50 nemo`.
 
-Logs can include player names and identifiers; review them before sharing.
-[Detailed Android logging](DEVELOPMENT.md#android-game-logs).
+Logs can include player names and IDs, so check them before you share.
+For more detailed logs from the game itself, see
+[Android game logs](DEVELOPMENT.md#android-game-logs).
