@@ -1,44 +1,21 @@
-Nemo's Reef — experimental Linux x86_64 test
+Nemo's Reef — Linux
 
-For 64-bit Intel/AMD Linux PCs and Steam Deck Desktop Mode.
-Built on Ubuntu 22.04; requires glibc 2.35 or newer, an X11/XWayland desktop,
-and an OpenGL 2.1-compatible graphics driver. ARM and macOS are unsupported.
+1. Extract the download.
+2. Put your original Android 1.8.1 APK inside the NemosReef folder.
+   Name it nemo.apk.
+3. Open a terminal in that folder and run:
 
-Extract the entire archive into a folder in your home directory. Keep it together.
-In a terminal inside the extracted folder, run:
+   ./NemosReef
 
-    ./Play\ Nemos\ Reef.sh
+First load can take a few minutes. No Python or Docker needed.
 
-If needed, first run: chmod +x NemosReef "Play Nemos Reef.sh"
-No Android, Wine, Docker or separate Python installation is required.
-The private local game server starts automatically; it does not use your Docker server.
+Age/name: click the box, type in the Text entry window, then choose Done.
+F11: fullscreen. Close the game window to quit.
 
-The local test archive includes your existing original nemo.apk and four music
-tracks. These game assets are not included in the publicly built runtime.
-For a runtime-only copy, place your original nemo.apk beside NemosReef and put
-music0.ogg through music3.ogg (or .mp3) in the music folder.
+Tested on Bazzite with an RTX 3080. Experimental Linux x86_64 build.
+Requires glibc 2.36+, OpenGL 2.1 and X11/XWayland.
+APK and music are not included. Optional music: put music0.ogg through
+music3.ogg (or .mp3) in the music folder.
 
-On Ubuntu/Mint, if graphics or audio libraries are missing:
-    sudo apt install libgl1 libglfw3 libx11-6 libxrandr2 libxinerama1 libxcursor1 libxi6 libstdc++6 libgcc-s1
-For missing audio support, install your distribution's ALSA runtime package
-(libasound2 on Ubuntu 22.04, libasound2t64 on Ubuntu 24.04).
-On Wayland, enable XWayland or try an X11 session.
-
-F11 or Alt+Enter: fullscreen. Escape: return to window.
-Drag sideways to scroll the Nursery; click to select.
-Initial loading can take a while; short stalls and other prototype issues remain.
-
-Linux saves are separate from Windows saves:
-    ~/.local/share/nemos-reef/work/play
-or $XDG_DATA_HOME/nemos-reef/work/play when XDG_DATA_HOME is configured.
-Do not run two copies using the same save folder.
-
-If it fails, run the launcher from a terminal and keep its output. Also send:
-    ~/.local/share/nemos-reef/work/launch-error.txt
-and work/play/client-session.json if present (same base directory).
-Include your distribution/version, graphics card and display session.
-
-Verification: Linux native/packaging checks are run in CI without the original
-APK. Actual game launch, graphics, audio, saving and performance on Linux still
-need testing. Windows tests do not establish those Linux features as working.
-
+Saves: ~/.local/share/nemos-reef/work/play
+Back up that folder with the game closed. Never run two copies at once.

@@ -61,6 +61,15 @@ def launch(args):
                 pending.pop()
             pending.append(("move", *position()))
 
+    def character(window, codepoint):
+        if overlay is not None:
+            overlay.character(codepoint)
+
+    def key(window, key, scancode, action, modifiers):
+        if overlay is not None and overlay.key(key, action, modifiers):
+            return
+        graphics.key(window, key, scancode, action, modifiers)
+
     def poll():
         nonlocal last_poll
         now = time.monotonic()
@@ -76,6 +85,8 @@ def launch(args):
 
     glfw.set_mouse_button_callback(graphics.window, button)
     glfw.set_cursor_pos_callback(graphics.window, motion)
+    glfw.set_char_callback(graphics.window, character)
+    glfw.set_key_callback(graphics.window, key)
     glfw.set_window_title(graphics.window, "Nemo's Reef - Loading")
     try:
         requested_backend = os.environ.get('NEMO_CPU_BACKEND','unicorn')

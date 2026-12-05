@@ -6,10 +6,9 @@ you run at home. The project is in early development:
 
 ## Experimental desktop prototype
 
-Windows developer builds of a separate desktop client have been tested;
-Linux remains unverified. No public desktop build or desktop-source snapshot
-is available yet. [Read the desktop prototype guide](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md)
-for current status, controls, saves and testing access.
+The **[Linux version](LINUX.md)** has been tested on Bazzite, including gameplay
+and typing. Download it from the [Linux release](https://github.com/lozza/nemos-reef-revival/releases/tag/linux-2026.12.05).
+Windows developer builds are also available for testing. [Desktop guide](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md).
 
 ## Start here
 
