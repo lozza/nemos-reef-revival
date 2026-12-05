@@ -11,16 +11,15 @@ For 64-bit Windows PCs (Intel/AMD). Bring your own original **Android 1.8.1 APK*
 
 The app starts its own server. No Android device, Docker or Python setup needed.
 
+**Want music?** Add your own `music0.mp3` through `music3.mp3` to the **music** folder beside **NemosReef.exe**, then restart. Matching `.ogg` files also work. Music is optional and isn't included.
+
 **Controls:** click to select, drag to move, mouse wheel to zoom, **F11** for fullscreen.
 
 **Saves:** automatic. Close the old game before updating; your reef carries over.
 Desktop saves are separate from Android/Docker saves.
 
 <details>
-<summary>Music, backups and known issues</summary>
-
-Optional music: put your own `music0.mp3` through `music3.mp3` in `music`, then restart.
-Matching Ogg files also work.
+<summary>Backups and known issues</summary>
 
 To back up, close the game and copy `%LOCALAPPDATA%\NemosReef\work\play`.
 
