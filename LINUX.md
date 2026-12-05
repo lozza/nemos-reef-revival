@@ -18,8 +18,14 @@ F11: fullscreen. Close the game window to quit.
 
 Tested on Bazzite with an RTX 3080. Experimental Linux x86_64 build.
 Requires glibc 2.36+, OpenGL 2.1 and X11/XWayland.
-APK and music are not included. Optional music: put music0.ogg through
-music3.ogg (or .mp3) in the music folder.
+Your original APK is not included.
+
+## Optional music
+
+[Download the four music tracks](https://downloads.khinsider.com/game-soundtracks/album/nemos-reef-android-ios-gamerip-2012).
+Put them in the included **music** folder, next to **NemosReef**.
+Rename tracks 1–4 to `music0.mp3`, `music1.mp3`, `music2.mp3`, `music3.mp3`.
+Then restart the game. Music is optional.
 
 Saves: ~/.local/share/nemos-reef/work/play
 Back up that folder with the game closed. Never run two copies at once.
