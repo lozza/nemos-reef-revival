@@ -10,13 +10,11 @@ For the changes I've made to the original game, see
 
 ## Desktop version
 
-The [desktop version](DESKTOP.md) is a separate, experimental project. It
-runs on Windows with fullscreen, but only at about 3 FPS, and I haven't played
-far into it yet. Linux hasn't been tried. There's no public download yet.
-Everything below is about the Android game and server.
+The [Windows beta](DESKTOP.md) is available. It includes mouse controls, wheel zoom, fullscreen, music support and automatic saves.
+Known issues include occasional Nursery rendering problems, quest counters that need a restart, and uneven performance.
+The [Linux release](LINUX.md) has been tested on Bazzite with an RTX 3080, including gameplay and text entry.
 
-The [website countdown](https://nemos-reef-revival.pages.dev/) is for the
-Windows version.
+Everything below is about the Android game and server.
 
 ## What works
 

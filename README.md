@@ -1,48 +1,35 @@
 # Nemo's Reef Revival
 
-[Visit the project website](https://nemos-reef-revival.pages.dev/).
+Play Nemo's Reef again. An unofficial fan project.
 
-A fan project to bring back Nemo's Reef. You run the server at home and play
-the Android 1.8.1 game on your tablet. It's still early days, so here's
-[what works and what's still missing](STATUS.md).
+## Play on Windows
 
-## Start here
+**[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.1/NemosReef-Windows-x64.zip)**
 
-**New to this?** 👉 **[Easy setup (Windows PC)](WINDOWS.md)**
+Extract the ZIP, add your original **Android 1.8.1 APK** as **nemo.apk**, then open **NemosReef.exe**.
+The first load can take several minutes.
 
-It's one page, step by step, from nothing to playing. No experience needed.
+[Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.1) · [Discord](https://discord.gg/2J3TqJn4jk)
 
-You'll need:
+## Play on Linux
 
-- A Windows PC that stays on while you play
-- An Android tablet or phone on the same Wi-Fi
-- Your own copy of the Nemo's Reef Android 1.8.1 game file (APK). It isn't included.
+**[Linux download and three-step setup](LINUX.md)**
 
-**Already know Docker or have a NAS?** Use [Docker setup](DOCKER.md) or
-[OpenMediaVault setup](OMV.md) for the server, then
-[Patch and install the game](PATCHING.md).
+Tested on Bazzite with an RTX 3080, including gameplay and text entry.
+No Android device, Python or Docker setup needed.
 
-## Desktop version
+## Play on Android
 
-🐧 **[Linux download and easy setup](LINUX.md)** — tested on Bazzite,
-including gameplay and typing. No Android device, Python or Docker needed.
+1. Set up your server: [Windows PC](WINDOWS.md), [Docker / NAS](DOCKER.md) or [OpenMediaVault](OMV.md).
+2. [Patch and install the APK](PATCHING.md).
 
-Windows test builds are also available. [Desktop guide](DESKTOP.md).
+You'll need your own original Android 1.8.1 APK and a device that supports 32-bit apps.
+Keep the server running while you play.
 
-The [website countdown](https://nemos-reef-revival.pages.dev/) is for the
-Windows version.
+## Changes from the original
 
-## What's different from the original?
-
-Small fish stay visible when you zoom out, and the last daily reward tap
-always gives pearls, since you can't buy them any more. You can also swap
-sand dollars for algae, plants are cheaper to grow, slow plants give bigger
-harvests, and you earn pearls from story quests, levelling up and rare fish
-that are now affordable to feed.
-
-If you were already playing, patch your APK again to get the algae exchange.
-The full list, including events and fixes, is in
-[Changes from the original game](CHANGES.md).
+Visible fish when zoomed out, pearls earned through play, cheaper growing and a sand dollar to algae exchange.
+[All changes](CHANGES.md) · [Economy](ECONOMY.md) · [Known issues](STATUS.md)
 
 ## Screenshots
 
@@ -54,21 +41,10 @@ Taken from the game running on an Android tablet.
 |---|---|
 | ![Plants available in the nursery](docs/screenshots/nursery.png) | ![Algae packs bought with sand dollars](docs/screenshots/algae-exchange.png) |
 
-## Other guides
+## Help
 
-| I want to… | Guide |
-|---|---|
-| Put Docker saves in my own folder or NAS share | [Shared folders](SHARES.md) |
-| Back up, restore or move my reef | [Saves and backups](SAVES.md) |
-| Fix a setup problem | [Troubleshooting](TROUBLESHOOTING.md) |
-| See what works in the game | [Game status and playing](STATUS.md) |
-| See the economy changes, pearl rewards and example budgets | [Revival economy](ECONOMY.md) |
-| Find out about the desktop version | [Desktop prototype](DESKTOP.md) |
-| Work on the server or use an emulator | [Development](DEVELOPMENT.md) |
+[Backups](SAVES.md) · [Shared folders](SHARES.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Development](DEVELOPMENT.md)
 
-The server has to stay on while you play. A NAS or mini PC can run it so
-your laptop doesn't have to. Keep it on your home network or a private VPN,
-and don't open it up with port forwarding. The game talks to the server over
-plain HTTP with very basic logins, so it isn't safe on the open internet.
+For Android servers, use your home network or a private VPN. Leave port forwarding off.
 
-This is a fan project and isn't connected to Disney or Pixar.
+[Project website](https://nemos-reef-revival.pages.dev/). Independent of Disney and Pixar.

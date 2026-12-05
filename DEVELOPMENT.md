@@ -8,10 +8,16 @@ The main branch has the setup guides and Compose files.
 
 ## Desktop version
 
-See [the desktop prototype guide](DESKTOP.md) for what works on Windows,
-Linux, running it from source, controls and saves. The desktop code isn't on
-the `re-notes` branch yet, so the normal server/patcher ZIP is only for
-Android.
+[Windows download and simple instructions](DESKTOP.md).
+
+The Windows beta runtime source, native wrappers and packaging script are on
+[release/windows-v0.1.0-beta.1](https://github.com/lozza/nemos-reef-revival/tree/release/windows-v0.1.0-beta.1).
+The tested Linux source and text-entry fix are on
+[release/linux-20261205](https://github.com/lozza/nemos-reef-revival/tree/release/linux-20261205).
+[Linux player instructions](LINUX.md).
+
+The downloads contain the runtime only. Players supply their own original APK and optional music.
+The `re-notes` ZIP remains the Android server and patcher.
 
 ## Source and tests
 
