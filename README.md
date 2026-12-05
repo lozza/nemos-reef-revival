@@ -22,12 +22,12 @@ You'll need:
 [OpenMediaVault setup](OMV.md) for the server, then
 [Patch and install the game](PATCHING.md).
 
-## Desktop version (experimental)
+## Desktop version
 
-I'm also working on a version that runs the original game straight on
-Windows, no Android needed. It works, but it's still very slow, and Linux
-hasn't been tried yet. There's no public download yet.
-[More about the desktop version](DESKTOP.md).
+🐧 **[Linux download and easy setup](LINUX.md)** — tested on Bazzite,
+including gameplay and typing. No Android device, Python or Docker needed.
+
+Windows test builds are also available. [Desktop guide](DESKTOP.md).
 
 The [website countdown](https://nemos-reef-revival.pages.dev/) is for the
 Windows version.
