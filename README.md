@@ -1,58 +1,43 @@
 # Nemo's Reef Revival
 
-An unofficial fan project for playing Nemo's Reef Android 1.8.1 on a server
-you run at home. The project is in early development:
-[what works and what is still missing](STATUS.md).
+Play Nemo's Reef again. An unofficial fan project.
 
-## Experimental desktop prototype
+## Play on Windows
 
-Windows developer builds of a separate desktop client have been tested;
-Linux remains unverified. No public desktop build or desktop-source snapshot
-is available yet. [Read the desktop prototype guide](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md)
-for current status, controls, saves and testing access.
+**[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.1/NemosReef-Windows-x64.zip)**
 
-## Start here
+Extract the ZIP, add your original **Android 1.8.1 APK** as **nemo.apk**, then open **NemosReef.exe**.
+The first load can take several minutes.
 
-**1. Choose where to run the server.** Follow one guide:
+[Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.1) · [Discord](https://discord.gg/2J3TqJn4jk)
 
-| Your setup | Guide |
+## Play on Android
+
+1. Set up your server: [Windows PC](WINDOWS.md), [Docker / NAS](DOCKER.md) or [OpenMediaVault](OMV.md).
+2. [Patch and install the APK](PATCHING.md).
+
+You'll need your own original Android 1.8.1 APK and a device that supports 32-bit apps.
+Keep the server running while you play.
+
+## Changes from the original
+
+Visible fish when zoomed out, pearls earned through play, cheaper growing and a sand dollar to algae exchange.
+[All changes](CHANGES.md) · [Economy](ECONOMY.md) · [Known issues](STATUS.md)
+
+## Screenshots
+
+Taken from the game running on an Android tablet.
+
+![A level 12 reef with corals, plants and fish](docs/screenshots/reef-overview.png)
+
+| Nursery | Sand dollars to algae |
 |---|---|
-| Docker, Portainer or a NAS | [Docker setup](DOCKER.md) |
-| OpenMediaVault with the Compose plugin | [OpenMediaVault setup](OMV.md) |
-| A Windows PC, without Docker | [Windows setup](WINDOWS.md) |
+| ![Plants available in the nursery](docs/screenshots/nursery.png) | ![Algae packs bought with sand dollars](docs/screenshots/algae-exchange.png) |
 
-**2. Connect the game.** Once the server is running, follow
-[Patch and install the APK](PATCHING.md). This step is the same for every server.
+## Help
 
-You need your own original Android 1.8.1 APK and an Android device that supports
-32-bit apps. Game files are not included. The server reads game definitions from
-the original APK; a separate patched copy runs on your Android device.
+[Backups](SAVES.md) · [Shared folders](SHARES.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Development](DEVELOPMENT.md)
 
-## What's different from the original?
+For Android servers, use your home network or a private VPN. Leave port forwarding off.
 
-Small fish stay visible when you zoom out, and the final daily reward tap
-now guarantees pearls because real-money purchases are unavailable. You can
-also exchange sand dollars for algae, grow plants with lower feeding costs,
-collect larger harvests from slow producers and earn pearls through story
-milestones, level-ups and more affordable rare-fish feeding.
-Existing players need the latest APK patch to use the exchange.
-See [Changes from the original game](CHANGES.md) for the full list, including
-event schedules and compatibility fixes.
-
-## Other guides
-
-| I want to… | Guide |
-|---|---|
-| Put Docker saves in my own folder or NAS share | [Shared folders](SHARES.md) |
-| Back up, restore or move an existing reef | [Saves and backups](SAVES.md) |
-| Fix a setup problem | [Troubleshooting](TROUBLESHOOTING.md) |
-| Understand the current game features | [Game status and playing](STATUS.md) |
-| See economy changes, pearl rewards and example budgets | [Revival economy](ECONOMY.md) |
-| Work on the server or use an emulator | [Development](DEVELOPMENT.md) |
-
-The server computer must stay on while you play. A NAS or mini PC can run it
-without keeping your laptop on. Use your home network or a private VPN; leave
-router port forwarding off because the original game protocol uses HTTP and
-has limited authentication.
-
-This project is independent of Disney and Pixar.
+[Project website](https://nemos-reef-revival.pages.dev/). Independent of Disney and Pixar.
