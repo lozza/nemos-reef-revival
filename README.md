@@ -4,12 +4,16 @@ An unofficial fan project for playing Nemo's Reef Android 1.8.1 on a server
 you run at home. The project is in early development:
 [what works and what is still missing](STATUS.md).
 
-## Experimental desktop prototype
+## Play on Windows
 
-Windows developer builds of a separate desktop client have been tested;
-Linux remains unverified. No public desktop build or desktop-source snapshot
-is available yet. [Read the desktop prototype guide](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md)
-for current status, controls, saves and testing access.
+[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.1/NemosReef-Windows-x64.zip) · [Simple instructions](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md).
+
+This branch is the Android server and patcher. Use the Windows download above to play on your PC.
+
+## Play on Linux
+
+[Linux download and three-step setup](https://github.com/lozza/nemos-reef-revival/blob/main/LINUX.md).
+Tested on Bazzite with an RTX 3080, including gameplay and text entry.
 
 ## Start here
 
