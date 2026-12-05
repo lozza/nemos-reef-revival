@@ -2,7 +2,7 @@
 
 [All guides](README.md)
 
-**Experimental. Last updated 27 October 2026.**
+**Experimental. Last updated 5 December 2026.**
 
 This runs the original Nemo's Reef game in a window on your computer. It
 emulates the phone's ARM chip, so you don't need Android, an emulator or Java.
@@ -17,11 +17,11 @@ Windows version.
 | Platform | Status |
 |---|---|
 | Windows | A test build runs the original reef, menus, mouse, sound effects and the start of the game. Fullscreen works. |
-| Linux | Planned, but I haven't built or played it on Linux yet. |
-| Public download | Not yet. There's no installer or desktop code on GitHub so far. |
+| Linux | Tested on Bazzite with an RTX 3080, including gameplay and text entry. [Download and setup](LINUX.md). |
+| Public download | [Linux version](LINUX.md). Windows test builds are available through Discord. |
 
 The `re-notes` branch only has the Android server and patcher, so its ZIP
-won't give you the desktop game. If you'd like to try a test build, ask in
+won't give you the desktop game. For a Windows test build, ask in
 the [Discord](https://discord.gg/2J3TqJn4jk). The Android APK and the Docker
 image aren't the desktop game either.
 
@@ -63,7 +63,7 @@ To start in fullscreen, open PowerShell in that folder and run:
 |---|---|
 | Select buttons and things on the reef | Left click |
 | Drag something, or move around the reef | Hold the left mouse button and move |
-| Type a name or age | Click the box, type, then press Enter |
+| Type a name or age | Linux: type in the Text entry window, then choose Done. Windows: type, then Enter. |
 | Fullscreen on or off | F11 or Alt+Enter |
 | Leave fullscreen | Esc (click the game window first) |
 | Quit | Close the game window |
@@ -82,6 +82,7 @@ separate, and I haven't tested moving a reef between them yet.
 | How you run it | Where your save is |
 |---|---|
 | Windows test build | `%LOCALAPPDATA%\NemosReef\work\play\` |
+| Linux build | `~/.local/share/nemos-reef/work/play/` |
 | From the source code | `desktop/work/play/` in that copy of the code |
 
 In that folder, `client-data` is your game profile and `server-data/nemo.db`
@@ -112,20 +113,11 @@ python desktop/play.py
 
 Add `--fullscreen` to the last line to start in fullscreen.
 
-### Linux (not tested yet)
+### Linux
 
-I haven't run it on Linux yet, but these steps should be close:
-
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r desktop/requirements-graphics.txt
-python desktop/play.py
-```
-
-Put the original `nemo.apk` in the main folder first. You'll need a desktop
-with OpenGL working, GLFW, and Python's Tk for typing. Sound, screens and
-what packages your distro needs are all still untested.
+Use the **[Linux download and three-step setup](LINUX.md)**. Python and Docker
+are not needed. For age or name entry, type in the **Text entry** window,
+then choose **Done**.
 
 ## Known problems
 
