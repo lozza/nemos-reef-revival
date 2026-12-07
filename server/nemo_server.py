@@ -67,11 +67,14 @@ class Store:
                 uid TEXT PRIMARY KEY, udid TEXT UNIQUE, name TEXT, secret TEXT, created INTEGER);
             CREATE TABLE IF NOT EXISTS worlds (uid TEXT PRIMARY KEY, world TEXT);
             CREATE TABLE IF NOT EXISTS friends (uid TEXT, friend TEXT, PRIMARY KEY (uid, friend));
+            CREATE TABLE IF NOT EXISTS devices (udid TEXT PRIMARY KEY, uid TEXT);
         ''')
 
     def user_by_udid(self, udid):
         with self.lock:
-            r = self.db.execute('SELECT uid, name, secret FROM users WHERE udid=?', (udid,)).fetchone()
+            r = self.db.execute('SELECT users.uid, name, secret FROM devices JOIN users ON users.uid = devices.uid '
+                                'WHERE devices.udid=?', (udid,)).fetchone() or \
+                self.db.execute('SELECT uid, name, secret FROM users WHERE udid=?', (udid,)).fetchone()
         return r and {'uid': r[0], 'name': r[1], 'secret': r[2]}
 
     def user(self, uid):
@@ -220,6 +223,7 @@ class Game:
                 self.store.db.execute('DELETE FROM worlds')
                 self.store.db.execute('DELETE FROM users')
                 self.store.db.execute('DELETE FROM friends')
+                self.store.db.execute('DELETE FROM devices')
             print('everything reset: every device is a new player again (asked for a name)')
         if args.reset_worlds:
             with self.store.lock, self.store.db:
@@ -391,6 +395,8 @@ class Game:
                     self.story.run_events(w, now_ms(), push=False)
                     self.story.recover_seed_tasks(w, self.reef.protos,
                                                  lambda q, r: self.quest_done(w, q, r))
+                    self.story.recover_collection_tasks(w, self.reef.protos, uid, self.log_path,
+                                                       lambda q, r: self.quest_done(w, q, r))
                     # quest messages are covered by the quests list; entity events still have to be pushed
                     w['messages'] = [m for m in w.get('messages', []) if m['type'] != quests.QUEST_OPEN]
                     self.push_events(w)
@@ -443,6 +449,8 @@ class Game:
                     self.push_events(w)
                     self.story.catch_up(w)  # quests that open with a level-up
                     self.story.run_events(w, now_ms())
+                    self.story.recover_seed_tasks(w, self.reef.protos,
+                                                 lambda q, r: self.quest_done(w, q, r))
                     self.expand(w)
                     self.reef.vitality(w)
                     # The client never changes currencies itself: the HUD only updates from a "status"

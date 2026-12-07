@@ -66,4 +66,3 @@ target_link_options(nemo_bridge PRIVATE ${NEMO_LINK_FLAGS})
 install(TARGETS jit_core jit_dispatch_v7 nemo_bridge
         LIBRARY DESTINATION ${NEMO_LINUX_INSTALL_DIR}
         RUNTIME DESTINATION ${NEMO_LINUX_INSTALL_DIR})
-

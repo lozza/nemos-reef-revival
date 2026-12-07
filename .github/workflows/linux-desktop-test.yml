@@ -1,7 +1,7 @@
 name: Build Linux desktop test
 on:
   push:
-    branches: ['build/linux-prototype-20261030']
+    branches: ['build/linux-parity-20261207']
 permissions:
   contents: read
 jobs:
@@ -18,6 +18,8 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y ninja-build libboost-dev python3-tk libgl1-mesa-dri libglfw3 xvfb xauth libasound2
           python -m pip install -r desktop/requirements-graphics.txt -r desktop/requirements-build.txt
+      - name: Verify shared server regressions
+        run: python -m unittest discover -s tests -v
       - name: Fetch the reviewed Dynarmic revision
         run: |
           git init build/dynarmic
@@ -52,4 +54,34 @@ jobs:
             desktop/NemosReef-Linux-x86_64-runtime.tar.gz
             desktop/linux-runtime.sha256
           retention-days: 14
+
+
+  compatibility:
+    needs: linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: NemosReef-Linux-x86_64-runtime
+          path: runtime
+      - name: Install display and audio runtime dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libgl1-mesa-dri libglfw3 xvfb xauth libasound2t64
+      - name: Verify the same portable runtime on Ubuntu 24.04
+        env:
+          NEMO_DESKTOP_HOME: ${{ github.workspace }}/compatibility-self-test
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          tar -xzf runtime/NemosReef-Linux-x86_64-runtime.tar.gz
+          test ! -e NemosReef/nemo.apk
+          test ! -e NemosReef/_internal/libstdc++.so.6
+          test ! -e NemosReef/_internal/libgcc_s.so.1
+          NemosReef/NemosReef --help
+          xvfb-run -a NemosReef/NemosReef --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Linux-Ubuntu24-gameplay-self-test
+          path: compatibility-self-test/work/platform-self-test.json
 

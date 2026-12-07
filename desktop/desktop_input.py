@@ -60,3 +60,8 @@ class DesktopInput:
             self.events.append({"action": action, "x": x, "y": y, "identifier": identifier})
         finally:
             r.heap.free(data)
+
+    def zoom(self, steps):
+        self.require_idle()
+        from camera_zoom import zoom
+        return zoom(self.runtime, steps)

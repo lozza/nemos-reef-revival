@@ -5,6 +5,7 @@ from pathlib import Path
 import time
 import sys
 import os
+import math
 
 from audit_apk import ROOT, write_json
 from desktop_gl import DesktopGL, glfw
@@ -28,6 +29,7 @@ def launch(args):
     frame_times = deque(maxlen=240)
     frame_details = deque(maxlen=240)
     pressed = False
+    wheel_steps = 0.0
     last_poll = 0
     runtime = None
     overlay = None
@@ -65,6 +67,11 @@ def launch(args):
         if overlay is not None:
             overlay.character(codepoint)
 
+    def scroll(window, xoffset, yoffset):
+        nonlocal wheel_steps
+        if not pressed and position() is not None and math.isfinite(yoffset):
+            wheel_steps = max(-8, min(8, wheel_steps + yoffset))
+
     def key(window, key, scancode, action, modifiers):
         if overlay is not None and overlay.key(key, action, modifiers):
             return
@@ -87,6 +94,8 @@ def launch(args):
     glfw.set_cursor_pos_callback(graphics.window, motion)
     glfw.set_char_callback(graphics.window, character)
     glfw.set_key_callback(graphics.window, key)
+    glfw.set_scroll_callback(graphics.window, scroll)
+    report['mouse_wheel_zoom_registered'] = True
     glfw.set_window_title(graphics.window, "Nemo's Reef - Loading")
     try:
         requested_backend = os.environ.get('NEMO_CPU_BACKEND','unicorn')
@@ -136,6 +145,7 @@ def launch(args):
                 dialog.sync(box, box.title, box.text,
                             tuple(zip(box.allowed_buttons, box.labels)), box.press)
                 pending.clear()
+                wheel_steps = 0.0
                 pressed = False
                 time.sleep(0.01)
                 continue
@@ -146,6 +156,9 @@ def launch(args):
                     inputs.finish_text()
                     overlay.dismiss()
             inputs.flush_text()
+            if wheel_steps:
+                inputs.zoom(wheel_steps)
+                wheel_steps = 0.0
             while pending:
                 inputs.touch(*pending.popleft())
             runtime.call_address(target, ENV, 0, instruction_limit=2_000_000_000, timeout_us=600_000_000)
@@ -184,6 +197,7 @@ def launch(args):
                                      'interpreter_fallbacks':backend.fallbacks if backend else 0}
             report['memory_fault'] = runtime.last_memory_fault
             report['revival_exchange'] = getattr(runtime, 'revival_exchange', {'active': False})
+            report['gameplay_compatibility'] = getattr(runtime, 'gameplay_compatibility', {})
             report['engine_acceleration'] = {
                 'integer_flags': runtime.integer_flag_compare['enabled'],
                 'native_copies': runtime.copy_acceleration.get('native', False),

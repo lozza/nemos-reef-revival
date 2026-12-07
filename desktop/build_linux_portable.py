@@ -36,6 +36,8 @@ def main():
     options += [str(HERE/'portable.py')]
     run(options)
     bundle = HERE/'linux-dist/NemosReef'
+    from build_gameplay_manifest import write_build_manifest
+    write_build_manifest(bundle, ROOT)
     # Use the desktop's C++ runtime alongside its own graphics driver. An
     # older bundled libstdc++ can prevent newer system DRI drivers loading.
     for name in ('libstdc++.so.6','libgcc_s.so.1'):
@@ -65,4 +67,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-

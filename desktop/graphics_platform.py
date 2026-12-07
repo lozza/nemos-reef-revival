@@ -60,6 +60,8 @@ class GraphicsPlatform(CooperativePlatform):
         super().__init__(elf, files)
         from revival_exchange import install as install_revival_exchange
         install_revival_exchange(self)
+        from gameplay_compatibility import install as install_gameplay_compatibility
+        install_gameplay_compatibility(self)
         from vfp_acceleration import install as install_vfp
         install_vfp(self)
         from integer_flag_compare import install as install_integer_flags

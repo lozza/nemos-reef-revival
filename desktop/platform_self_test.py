@@ -19,6 +19,8 @@ def main():
 
     result = {'platform':platform.platform(), 'machine':platform.machine(),
               'scope':'Synthetic native CPU, library ABI, OpenGL, Tk and audio decoding; no original game assets'}
+    from gameplay_contract import verify
+    result['gameplay_contract'] = verify()
     load_library()
     result['native_bridge_abi'] = 'passed'
     lib = load()
