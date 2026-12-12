@@ -1,7 +1,8 @@
 name: Build Linux desktop test
 on:
   push:
-    branches: ['build/desktop-gameplay-parity-20261030']
+    branches: ['build/linux-parity-20261207', 'feature/desktop-updates-20261212']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -45,7 +46,9 @@ jobs:
           desktop/linux-dist/NemosReef/NemosReef --help
           xvfb-run -a desktop/linux-dist/NemosReef/NemosReef --self-test
           cp build/private-self-test/work/platform-self-test.json desktop/linux-dist/NemosReef/
-          tar -C desktop/linux-dist -czf desktop/NemosReef-Linux-x86_64-runtime.tar.gz NemosReef
+          python desktop/package_linux_release.py --bundle desktop/linux-dist/NemosReef --output desktop/NemosReef-Linux-x86_64-update-test.tar.gz --tag "linux-update-test-${{ github.run_number }}" --source-ref "${{ github.sha }}"
+          xvfb-run -a python desktop/verify_update_archive.py desktop/NemosReef-Linux-x86_64-update-test.tar.gz --platform linux-x86_64 --work build/update-roundtrip
+          mv desktop/NemosReef-Linux-x86_64-update-test.tar.gz desktop/NemosReef-Linux-x86_64-runtime.tar.gz
           sha256sum desktop/NemosReef-Linux-x86_64-runtime.tar.gz > desktop/linux-runtime.sha256
       - uses: actions/upload-artifact@v4
         with:

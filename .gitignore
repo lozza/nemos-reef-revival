@@ -15,4 +15,18 @@ patcher/*.jar
 reef-report.txt
 .env
 /backups/
+/test-temp/
+/.update-test-*/
+/server-and-updater-tests.txt
+/windows-build.txt
+/desktop/dist/
+/desktop/linux-dist/
+/desktop/linux-build/
+/desktop/.deps/
+/desktop/.build-deps/
+/desktop/native/*.dll
+/desktop/work/jit-runtime/*.dll
+/desktop/work/portable-build/
+/desktop/work/pyinstaller-cache/
+/desktop/matrix_shim.bin
 

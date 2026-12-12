@@ -6,6 +6,11 @@ import sys
 
 def project_root():
     if getattr(sys, 'frozen', False):
+        # Updated runtimes live in the user's cache. Keep reading the APK and
+        # optional music from the original folder the player chose.
+        assets = os.environ.get('NEMO_ASSET_HOME')
+        if assets:
+            return Path(assets).expanduser().resolve()
         return Path(sys.executable).resolve().parent
     return Path(__file__).resolve().parents[1]
 

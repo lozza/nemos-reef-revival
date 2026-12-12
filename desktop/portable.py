@@ -36,6 +36,9 @@ def main():
             from platform_self_test import main as self_test
             self_test()
             return
+        from desktop_updates import maybe_update
+        if maybe_update():
+            return
         from play import main as play
         play()
     except KeyboardInterrupt:
@@ -43,6 +46,15 @@ def main():
     except BaseException as error:
         if isinstance(error, SystemExit) and not error.code:
             return
+        if getattr(sys, 'frozen', False):
+            # Roll back the launcher selection if this updated runtime failed.
+            # Existing player state and original installation are never changed.
+            try:
+                from desktop_updates import read_info, rollback
+                info = read_info(Path(sys.executable).resolve().parent)
+                rollback(desktop_directory() / 'updates', info['tag'])
+            except Exception:
+                traceback.print_exc()
         message = str(error)
         report = log_directory / 'launch-error.txt'
         report.write_text(traceback.format_exc(), encoding='utf-8')

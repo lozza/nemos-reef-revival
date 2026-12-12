@@ -1,4 +1,5 @@
 """Build a new self-contained Windows folder without replacing prior builds/saves."""
+import argparse
 import hashlib
 import importlib.metadata
 import json
@@ -10,12 +11,18 @@ import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path[:0] = [str(HERE / '.build-deps'), str(HERE / '.deps'), str(ROOT / 'server')]
+BUILD_DEPS = Path(os.environ.get('NEMO_BUILD_DEPS', HERE / '.build-deps'))
+RUNTIME_DEPS = Path(os.environ.get('NEMO_RUNTIME_DEPS', HERE / '.deps'))
+BUILD_RESOURCES = Path(os.environ.get('NEMO_BUILD_RESOURCES', HERE / 'work'))
+sys.path[:0] = [str(BUILD_DEPS), str(RUNTIME_DEPS), str(ROOT / 'server')]
 os.environ['PYINSTALLER_CONFIG_DIR'] = str(HERE / 'work/pyinstaller-cache')
 from PyInstaller.__main__ import run
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--runtime-only', action='store_true', help='Exclude the private APK and soundtrack')
+    args = parser.parse_args()
     native = HERE/'native/nemo_bridge.dll'
     native_manifest = json.loads((HERE/'native/build-info.json').read_text(encoding='utf-8'))
     for name,digest in native_manifest['sources'].items():
@@ -41,7 +48,7 @@ def main():
     build = HERE / 'work/portable-build' / output.name
     options = ['--onedir', '--windowed', '--name', 'NemosReef', '--noconfirm',
                '--distpath', str(output), '--workpath', str(build / 'work'), '--specpath', str(build),
-               '--paths', str(HERE), '--paths', str(HERE / '.deps'), '--paths', str(ROOT / 'server'),
+               '--paths', str(HERE), '--paths', str(RUNTIME_DEPS), '--paths', str(ROOT / 'server'),
                '--add-data', f'{HERE / "matrix_shim.bin"}:.', '--log-level', 'WARN']
     options += ['--add-binary',f'{native}:native']
     for manifest in jit_manifests:
@@ -57,14 +64,15 @@ def main():
     gameplay_manifest = write_build_manifest(bundle, ROOT)
     from portable_compatibility import configure_unicorn_launcher
     launcher_compatibility = configure_unicorn_launcher(bundle / 'NemosReef.exe')
-    shutil.copy2(ROOT / 'nemo.apk', bundle / 'nemo.apk')
+    if not args.runtime_only:
+        shutil.copy2(ROOT / 'nemo.apk', bundle / 'nemo.apk')
     music = bundle / 'music'
     music.mkdir()
     # Private local builds retain the user's restored original soundtrack.
     # Runtime-only public builds still work without these optional local files.
     music_tracks = []
     for number in range(4):
-        track = next((ROOT/'music'/f'music{number}.{ext}' for ext in ('ogg','mp3')
+        track = None if args.runtime_only else next((ROOT/'music'/f'music{number}.{ext}' for ext in ('ogg','mp3')
                       if (ROOT/'music'/f'music{number}.{ext}').is_file()), None)
         if track is not None:
             shutil.copy2(track, music/track.name)
@@ -72,14 +80,14 @@ def main():
     notices = bundle/'licenses'
     notices.mkdir()
     license_paths = {
-        'Dynarmic.txt': HERE/'work/dynarmic-src/LICENSE.txt',
-        'mcl.txt': HERE/'work/dynarmic-src/externals/mcl/LICENSE',
-        'fmt.txt': HERE/'work/dynarmic-src/externals/fmt/LICENSE.rst',
-        'robin-map.txt': HERE/'work/dynarmic-src/externals/robin-map/LICENSE',
-        'Zydis.txt': HERE/'work/dynarmic-src/externals/zydis/LICENSE',
-        'Zycore.txt': HERE/'work/dynarmic-src/externals/zycore/LICENSE',
-        'Boost.txt': HERE/'work/dynarmic-deps/boost_1_86_0/LICENSE_1_0.txt',
-        'Xbyak.txt': HERE/'work/dynarmic-src/externals/xbyak/COPYRIGHT'}
+        'Dynarmic.txt': BUILD_RESOURCES/'dynarmic-src/LICENSE.txt',
+        'mcl.txt': BUILD_RESOURCES/'dynarmic-src/externals/mcl/LICENSE',
+        'fmt.txt': BUILD_RESOURCES/'dynarmic-src/externals/fmt/LICENSE.rst',
+        'robin-map.txt': BUILD_RESOURCES/'dynarmic-src/externals/robin-map/LICENSE',
+        'Zydis.txt': BUILD_RESOURCES/'dynarmic-src/externals/zydis/LICENSE',
+        'Zycore.txt': BUILD_RESOURCES/'dynarmic-src/externals/zycore/LICENSE',
+        'Boost.txt': BUILD_RESOURCES/'dynarmic-deps/boost_1_86_0/LICENSE_1_0.txt',
+        'Xbyak.txt': BUILD_RESOURCES/'dynarmic-src/externals/xbyak/COPYRIGHT'}
     for name,path in license_paths.items():
         shutil.copy2(path,notices/name)
     (music / 'READ ME.txt').write_text(
@@ -106,9 +114,10 @@ def main():
                 'gameplay': gameplay_manifest,
                 'compiled_bridge':native_manifest, 'cpu_backend':'dynarmic', 'jit':jit_manifests,'native_strings':True,
                 'launcher_compatibility': launcher_compatibility,
-                'apk_sha256': hashlib.sha256((bundle / 'nemo.apk').read_bytes()).hexdigest(),
+                'apk_sha256': (hashlib.sha256((bundle / 'nemo.apk').read_bytes()).hexdigest()
+                               if not args.runtime_only else None),
                 'build_packages': {d.metadata['Name']: d.version for d in
-                                   importlib.metadata.distributions(path=[str(HERE / '.build-deps')])}}
+                                   importlib.metadata.distributions(path=[str(BUILD_DEPS)])}}
     (output / 'build-info.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     (HERE / 'work/latest-portable-build.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
     print(json.dumps(manifest, indent=2), flush=True)

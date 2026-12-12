@@ -51,6 +51,9 @@ def package(source, output, version, source_ref):
             'original_game_files_included': False,
             'executable_sha256': hashlib.sha256((bundle / 'NemosReef.exe').read_bytes()).hexdigest()}
     (bundle / 'release-info.json').write_text(json.dumps(info, indent=2), encoding='utf-8')
+    from desktop_updates import write_update_info
+    tag = version if version.startswith('windows-') else 'windows-' + version
+    write_update_info(bundle, 'windows-x64', tag, source_ref)
     return bundle
 
 

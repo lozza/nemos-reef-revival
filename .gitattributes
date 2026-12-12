@@ -1,0 +1,7 @@
+# Native build manifests hash exact source bytes on Windows and Linux.
+desktop/native/*.c text eol=lf
+desktop/native/*.h text eol=lf
+desktop/work/dynarmic-probe/*.cpp text eol=lf
+desktop/work/dynarmic-probe/*.h text eol=lf
+desktop/work/jit-runtime/*.cpp text eol=lf
+desktop/work/jit-runtime/*.c text eol=lf

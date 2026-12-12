@@ -11,6 +11,13 @@ The first load can take several minutes.
 
 [Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.1) · [Discord](https://discord.gg/2J3TqJn4jk)
 
+## Play on Linux
+
+**[Linux download and three-step setup](LINUX.md)**
+
+Tested on Bazzite with an RTX 3080, including gameplay and text entry.
+No Android device, Python or Docker setup needed.
+
 ## Play on Android
 
 1. Set up your server: [Windows PC](WINDOWS.md), [Docker / NAS](DOCKER.md) or [OpenMediaVault](OMV.md).

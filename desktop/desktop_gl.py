@@ -1,9 +1,15 @@
 """Native OpenGL context and checked entry points; no Android or EGL runtime."""
 import ctypes as C
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / ".deps"))
+# pyGLFW wheels contain separate X11-only and Wayland-only libraries. Select
+# X11 before importing glfw; an init hint cannot change an already loaded library.
+# Tk text fields also use X11/XWayland and need the same screen coordinates.
+if sys.platform.startswith("linux") and os.environ.get("DISPLAY"):
+    os.environ["PYGLFW_LIBRARY_VARIANT"] = "x11"
 import glfw
 
 U = C.c_uint
@@ -27,6 +33,12 @@ class DesktopGL:
         self._display_size = None
         glfw.set_error_callback(lambda code, message: self.errors.append(
             {"code": code, "message": message.decode("utf-8", "replace")}))
+        # Tk's native editor uses X11/XWayland screen coordinates. Native
+        # Wayland deliberately cannot report the game window's global position,
+        # so both windows must use the X11 backend for a positioned overlay.
+        if sys.platform.startswith("linux") and os.environ.get("DISPLAY"):
+            if hasattr(glfw, "PLATFORM") and hasattr(glfw, "PLATFORM_X11"):
+                glfw.init_hint(glfw.PLATFORM, glfw.PLATFORM_X11)
         if not glfw.init():
             raise RuntimeError(f"GLFW initialization failed: {self.errors}")
         try:
