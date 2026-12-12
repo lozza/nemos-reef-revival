@@ -4,12 +4,14 @@ Play Nemo's Reef again. An unofficial fan project.
 
 ## Play on Windows
 
-**[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.1/NemosReef-Windows-x64.zip)**
+**[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.3/NemosReef-Windows-x64.zip)**
 
 Extract the ZIP, add your original **Android 1.8.1 APK** as **nemo.apk**, then open **NemosReef.exe**.
 The first load can take several minutes.
 
-[Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.1) · [Discord](https://discord.gg/2J3TqJn4jk)
+New builds offer updates when you open the game. Beta 1 needs one manual upgrade.
+
+[Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.3) · [Discord](https://discord.gg/2J3TqJn4jk)
 
 ## Play on Linux
 

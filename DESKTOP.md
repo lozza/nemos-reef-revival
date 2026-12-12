@@ -1,6 +1,6 @@
 # Play on Windows
 
-[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.1/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
+[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.3/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
 
 For 64-bit Windows PCs (Intel/AMD). Bring your own original **Android 1.8.1 APK**.
 
@@ -18,6 +18,11 @@ The app starts its own server. No Android device, Docker or Python setup needed.
 **Saves:** automatic. Close the old game before updating; your reef carries over.
 Desktop saves are separate from Android/Docker saves.
 
+**Updates:** open the game and accept the update prompt. Keep using the same shortcut; your reef, APK and music stay in place. Offline? The current version still opens.
+
+Coming from beta 1? Download and set up this version once to get the updater.
+Stuck on the Patch tutorial? Restart after updating to recover progress from your existing Patch.
+
 <details>
 <summary>Backups and known issues</summary>
 
@@ -25,8 +30,8 @@ To back up, close the game and copy `%LOCALAPPDATA%\NemosReef\work\play`.
 
 This is a beta. Loading and frame rate vary. The Nursery can occasionally display incorrectly; press **Back**. Some quest counters refresh after restarting.
 
-[Report a bug](https://github.com/lozza/nemos-reef-revival/issues) · [Discord](https://discord.gg/2J3TqJn4jk)
+[Report a bug in Discord](https://discord.com/channels/1563263515261800500/1563320294930784438) · [GitHub issues](https://github.com/lozza/nemos-reef-revival/issues)
 
 </details>
 
-Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.1)
+Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.3)
