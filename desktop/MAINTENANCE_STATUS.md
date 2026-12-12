@@ -26,8 +26,19 @@ Reported issues to investigate next (reports are confirmed, root causes are not)
 4. Linux fullscreen exit can lose desktop/window controls; re-entering fullscreen
    can lose mouse interaction. Windows reports overly bright/low-quality sprites.
 
-These reports remain in the original Discord bug-reports forum. No save was
-altered and no reported issue has been marked fixed by this maintenance branch.
+Windows beta 2 (`windows-v0.1.0-beta.2`, source `c5d3159`) is now public with the
+updater, and installed locally under C:\nemo\NemosReef-Windows. The local copy
+must stay at beta 2 until the player tests its offer of beta 3.
 
-This branch implements desktop updates; see UPDATES.md. Existing public releases
-are unchanged until new, tested update-enabled runtime archives are published.
+The next build repairs the two Patch tutorials at startgame, using existing
+Patch plant identity/count as evidence of the consumed plants. A partially filled
+Patch preserves partial progress; repeated logins do not duplicate rewards.
+Patch placement also rejects stale, duplicate, mixed, immature or full-Patch
+requests without changing the save. Players with stuck progress should restart
+the game once after upgrading. No original dialogue or new Patch allowance was
+invented. The other reported issues above remain open.
+
+All 86 shared game/updater tests pass, including actual Android and desktop login
+responses with synthetic saved Patches. The updater-only Linux build passed its
+Ubuntu 22.04 build/archive checks and Ubuntu 24.04 compatibility checks in run
+49037357266. A new build must include and recheck the Patch fix before publication.

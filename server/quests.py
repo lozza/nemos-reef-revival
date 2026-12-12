@@ -555,6 +555,72 @@ class Story:
         if e:
             e['state'] = RUNNING
 
+    def recover_patch_tasks(self, w, protos, finish):
+        """Recover the two Patch tutorials when loading a saved reef.
+
+        Placing a plant removes it from the world. A Patch keeps its original
+        plantPrototypeId and plantCount even after it becomes an upgraded
+        producer; those fields are evidence of the otherwise consumed plants.
+        Use a lower bound, not an increment per login. Run only at startgame,
+        where the client receives a fresh quest list rather than stale tasks.
+        """
+        mature = (1, 6, 7)
+        patches = {}
+        for entity in w.get('patches', []):
+            _, proto = protos.get(entity.get('prototypeId'))
+            if not proto or proto.get('type') != 'ET_PATCH':
+                continue
+            patches[entity['id']] = (entity, proto)
+
+        def patch_matches(entity, proto, required):
+            return entity.get('prototypeId') == required or proto.get('graphicalId') == required
+
+        def consumed(entity, proto, plant):
+            if entity.get('plantPrototypeId') != plant:
+                return 0
+            return max(0, min(int(entity.get('plantCount', 0)), int(proto.get('maxPlants') or 4)))
+
+        # Completing tutorial 1 can open tutorial 2, already satisfied by the
+        # same full Patch. Process both in this login without replaying rewards.
+        for qid in ('patch_tutorial_01', 'patch_tutorial_02'):
+            entry = next((e for e in w.get('quests', []) if e['prototypeId'] == qid), None)
+            if not entry or entry.get('state') != RUNNING:
+                continue
+            definition = self.quests.get(qid, {})
+            changed = False
+            last_tid = None
+            for tid, task in enumerate(definition.get('tasks', []), 1):
+                params = task.get('params', [])
+                saved = next((t for t in entry['tasks'] if t['tid'] == tid), None)
+                if saved is None or saved.get('finished') or len(params) < 2:
+                    continue
+                count, plant = int(params[0]), params[1]
+                cid = task['cid']
+                if cid == 'CID_CREATED':
+                    evidenced = sum(patch_matches(e, p, plant) for e, p in patches.values())
+                elif cid == 'CID_GROWN':
+                    _, prototype = protos.get(plant)
+                    grown = {e['id'] for name in ('corals', 'livingPlants') for e in w.get(name, [])
+                             if e.get('prototypeId') == plant and e.get('state') in mature
+                             and e.get('growingCycle', 0) >= (prototype or {}).get('growingCycles', 1)}
+                    evidenced = len(grown) + sum(consumed(e, p, plant) for e, p in patches.values())
+                elif cid == 'CID_MOVED_ON_PATCH' and len(params) == 3:
+                    evidenced = sum(consumed(e, p, plant) for e, p in patches.values()
+                                     if patch_matches(e, p, params[2]))
+                else:
+                    continue
+                if not evidenced:
+                    continue
+                progress = saved.setdefault('progress', {})
+                remaining = min(int(progress.get('counter', count)), max(0, count - evidenced))
+                progress.update(count=count, counter=remaining, prototypeId=plant, state=1)
+                if remaining == 0:
+                    saved['finished'] = True
+                changed = True
+                last_tid = tid
+            if changed and all(t.get('finished') for t in entry['tasks']):
+                self.task_state(w, {'id': entry['id'], 'tid': last_tid, 'finished': True}, finish)
+
     def recover_seed_tasks(self, w, protos, finish):
         """Recover missed growth progress from saved plants when loading a reef.
 

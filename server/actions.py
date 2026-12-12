@@ -435,15 +435,21 @@ class Reef:
 
     def a_placeEntityInPatch(self, w, d, now):
         plst, plant = self.find(w, d.get('id'))
-        _, patch = self.find(w, d.get('patchId'))
-        if not patch:
-            return {'full': False, 'plantCount': 0}
+        patch_list, patch = self.find(w, d.get('patchId'))
+        if patch_list != 'patches' or not patch:
+            raise ActionRejected(409, 'This Patch is no longer available.')
         _, pp = self.protos.get(patch['prototypeId'])
-        cap = max(1, int((pp or {}).get('maxPlants') or 3))
-        patch['plantCount'] = min(cap, patch.get('plantCount', 0) + 1)
-        if plant:
-            patch['plantPrototypeId'] = plant['prototypeId']
-            w[plst].remove(plant)
+        _, plant_proto = self.protos.get((plant or {}).get('prototypeId'))
+        cap = max(1, int((pp or {}).get('maxPlants') or 4))
+        if (not pp or pp.get('type') != 'ET_PATCH' or not plant_proto
+                or plant_proto.get('type') not in HARVESTABLE or not plant
+                or plant.get('state') not in (BUILT, PRODUCING, READY)
+                or patch.get('plantCount', 0) >= cap
+                or (patch.get('plantCount', 0) and patch.get('plantPrototypeId') != plant['prototypeId'])):
+            raise ActionRejected(409, 'Use fully grown matching coral or living plants in an unfinished Patch.')
+        patch['plantCount'] = patch.get('plantCount', 0) + 1
+        patch['plantPrototypeId'] = plant['prototypeId']
+        w[plst].remove(plant)
         out = {'full': patch['plantCount'] >= cap, 'plantCount': patch['plantCount']}
         if out['full']:  # the plants become the upgraded plant, which produces on its own timer
             patch['state'] = PRODUCING

@@ -22,6 +22,7 @@ def verify():
         assert task['parameterValueList'][0] == {'index':1,'value':str(amount)}
     assert callable(story.recover_collection_tasks)
     assert callable(story.recover_seed_tasks)
+    assert callable(story.recover_patch_tasks)
     assert 'ET_RARE_PLANT' not in actions.HARVESTABLE
     assert 'ET_PATCH' not in worlddef.PRODUCES
     p = {'id':'coral_check','growingCycles':3,'growingCycleCost':{'energy':30},
@@ -43,4 +44,4 @@ def verify():
     return {'quest_counters':'passed','historical_collection_recovery':'included',
             'rare_growth':'passed','production_time_metadata':'passed','daily_rewards':'passed',
             'fish_visibility':'included','mouse_wheel_zoom':'included','empty_patch_shop_labels':'passed',
-            'crab_pearl_rewards':'passed'}
+            'crab_pearl_rewards':'passed','patch_quest_recovery':'included'}

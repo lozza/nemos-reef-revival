@@ -17,7 +17,8 @@ def write_build_manifest(bundle, root):
     result = {'backend_baseline_commit':BACKEND_COMMIT,
               'desktop_safety_fixes':['NUL-terminated worldDef','account status envelope','exhausted daily tap guard'],
               'features':['quest progress recovery','rare growth','Revival economy','daily reward safety',
-                          'algae exchange','visible ambient fish','mouse-wheel zoom','empty Patch shop labels','Vampire Crab pearl rewards'],
+                          'algae exchange','visible ambient fish','mouse-wheel zoom','empty Patch shop labels',
+                          'Vampire Crab pearl rewards','Patch tutorial recovery','verified desktop updates'],
               'source_sha256':{p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
     (bundle/'gameplay-build-info.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     return result

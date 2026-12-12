@@ -393,6 +393,8 @@ class Game:
                     self.story.catch_up(w, push=False)  # in the startgame quests list
                     self.homework(w)
                     self.story.run_events(w, now_ms(), push=False)
+                    self.story.recover_patch_tasks(w, self.reef.protos,
+                                                  lambda q, r: self.quest_done(w, q, r))
                     self.story.recover_seed_tasks(w, self.reef.protos,
                                                  lambda q, r: self.quest_done(w, q, r))
                     self.story.recover_collection_tasks(w, self.reef.protos, uid, self.log_path,
