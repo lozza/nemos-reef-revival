@@ -3,8 +3,8 @@
 [All guides](README.md) · [Open the website](https://nemos-reef-revival.pages.dev/)
 
 The website goes live from the `main` branch through Cloudflare Pages.
-Until launch, visitors see a countdown page. I can preview the full site by
-logging in at `/owner`.
+The homepage is public now. The countdown and `/owner` preview are still
+available if a future launch needs them.
 
 ## Edit the website
 
@@ -28,6 +28,11 @@ The top section doesn't have its own image.
 
 Only the `public` folder goes on the website. The homepage links to the
 guides on GitHub, so to change a guide, edit its Markdown file.
+
+The homepage puts Windows and Linux downloads first, with Android server
+setup under **Play on Android instead**. When publishing a desktop release,
+update its download link here as well as in `DESKTOP.md` or `LINUX.md`.
+Keep the APK requirement, updater instructions and optional music note visible.
 
 The wave buttons also work with the keyboard. Waves and hover movement switch
 off for anyone who has reduced motion turned on.

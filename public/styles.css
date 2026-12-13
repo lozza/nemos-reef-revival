@@ -32,3 +32,9 @@ h1,h2,h3,h4,.hero h1,.server-option h4,.about-panel h2,.community-panel h2,.butt
 /* Clean main typography with playful details retained */
 h1,h2,h3,h4,.hero h1,.server-option h4,.about-panel h2,.community-panel h2{font-family:var(--body);font-weight:600;letter-spacing:-.025em}
 .launch-countdown span{font-family:Fredoka,"Trebuchet MS",sans-serif}
+.desktop-setup>.requirements{margin:20px 2px 0;font-size:13px}
+.android-setup{margin-top:24px;color:#54300d}
+.android-setup>summary{padding:12px 2px;cursor:pointer;font-size:20px;font-weight:600}
+.android-setup>summary:focus-visible{outline:3px solid #075fba;outline-offset:3px;border-radius:5px}
+.android-intro{font-size:14px;line-height:1.5;margin:0 2px 16px}
+@media(max-width:480px){.desktop-setup>.requirements{font-size:12px;line-height:1.6}.android-setup>summary{font-size:18px}}
