@@ -10,6 +10,7 @@ def verify():
     import worlddef
     from gameplay_compatibility import FISH_VISIBILITY
     import camera_zoom
+    import quest_navigation
 
     story = quests.Story(economy_mode='revival')
     for fid in ('fish_rare_vampire', 'fish_rare_vampire_green',
@@ -41,7 +42,11 @@ def verify():
         raise AssertionError('Exhausted daily rewards must not return an empty success')
     assert FISH_VISIBILITY == (0x2a5384,bytes.fromhex('a354'),bytes.fromhex('c046'))
     assert camera_zoom.zoom(None,0) is False
+    assert quest_navigation.SEED == 'seed_coin'
+    assert ('seed_coin' in story.data['items'] and
+            'rare_plant_thalassodendron_green' in story.data['items']['seed_coin']['results'])
     return {'quest_counters':'passed','historical_collection_recovery':'included',
             'rare_growth':'passed','production_time_metadata':'passed','daily_rewards':'passed',
             'fish_visibility':'included','mouse_wheel_zoom':'included','empty_patch_shop_labels':'passed',
-            'crab_pearl_rewards':'passed','patch_quest_recovery':'included'}
+            'crab_pearl_rewards':'passed','patch_quest_recovery':'included',
+            'rare_plant_quest_navigation':'included'}

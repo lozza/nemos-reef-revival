@@ -15,5 +15,8 @@ def install(runtime):
         raise RuntimeError('Fish visibility patch requires the original Android 1.8.1 client')
     runtime.machine.mem_write(address, new)
     runtime.machine.ctl_remove_cache(address, address + len(new))
+    from quest_navigation import install as install_quest_navigation
+    install_quest_navigation(runtime)
     runtime.gameplay_compatibility = {'fish_visible_when_zoomed_out': True,
+                                     'quest_navigation': runtime.quest_navigation,
                                      'patches': [hex(address)]}

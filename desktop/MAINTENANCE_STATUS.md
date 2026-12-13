@@ -42,3 +42,25 @@ All 86 shared game/updater tests pass, including actual Android and desktop logi
 responses with synthetic saved Patches. The updater-only Linux build passed its
 Ubuntu 22.04 build/archive checks and Ubuntu 24.04 compatibility checks in run
 49037357266. A new build must include and recheck the Patch fix before publication.
+
+## Missing rare-plant shortcut — 13 December
+
+The original Bright Green Thalassodendron quest (`side_quest_24`, "Bright Green
+with Envy") requires the correct rare plant. That plant exists, but is a seed
+result and has no Nursery shop entry. The original quest shortcut tries to select
+it anyway. A real-client comparison with copied state reproduced an invalid read
+at address 0x1e in ShopScreen::setActiveCategory, through quest::open_shop.
+
+The desktop memory guard sends unsold rare_plant_* shortcut targets to the
+existing Mystery Seed card. Sold targets and owned-plant camera shortcuts keep
+their original behavior. Quest objectives, seed outcomes, prices, rewards, APK
+files and player saves are unchanged. The same fix covers other rare plants.
+
+The fixed real-client comparison opened the Rare Nursery with Mystery Seed and
+ran to frame 180 without a memory fault. Focused synthetic tests execute the
+actual Thumb guard in both Unicorn and Dynarmic, including normal targets,
+missing fallback, register/stack preservation and refusal of unsupported code.
+Private screenshots and copied saves stay outside the public repository.
+
+This is a desktop client fix, shared by Windows/Linux source. Android would need
+a corresponding APK patch; updating only its backend will not fix this shortcut.

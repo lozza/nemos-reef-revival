@@ -35,6 +35,8 @@ jobs:
           cmake --install build/linux-native --prefix "$PWD/desktop/linux"
       - name: Test synthetic native engine contracts
         run: NEMO_LINUX_NATIVE_DIR="$PWD/desktop/linux/lib" python desktop/linux/test_linux_native.py -v
+      - name: Test quest shortcuts in the built native engine
+        run: python -m unittest discover -s tests -p test_quest_navigation.py -v
       - name: Build the portable app without game assets
         run: python desktop/build_linux_portable.py
       - name: Verify packaged runtime without game assets
