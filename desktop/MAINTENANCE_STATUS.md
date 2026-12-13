@@ -65,6 +65,25 @@ Private screenshots and copied saves stay outside the public repository.
 This is a desktop client fix, shared by Windows/Linux source. Android would need
 a corresponding APK patch; updating only its backend will not fix this shortcut.
 
+## Hide and Seek story ending — 13 December
+
+The Let's Play story (squirt_quest_03) incorrectly used CID_MINIGAME with a
+target of one. QuestGameSquirt::increaseFishCounter sends that condition for
+each found fish. In an isolated original-client comparison, one event exhausted
+the story task while the round was still active. Its ending could restore the
+normal reef controls while Hide and Seek continued running.
+
+The story now uses CID_MINIGAME_FINISHED_COUNT, the native event emitted by
+QuestMinigame::finish only for a completed minigame. The generator carries the
+same correction. Individual fish counting, minigame rewards, cooldowns, Bruce's
+event and already completed story quests are unchanged. The shared desktop
+packaging contract checks the corrected definition for Windows and Linux.
+
+All 99 shared tests pass, including both economies/editions, pending-save
+reload, duplicate reward protection and preserving completed story progress.
+Native diagnostics use a private copy of the save. These are event-level
+checks, not confirmation of an entire player-controlled Hide and Seek round.
+
 ## Nursery catalogue cleanup — 13 December
 
 The original asyncPrototypeLoadingFinished callback reruns

@@ -25,6 +25,8 @@ def verify():
     assert callable(story.recover_collection_tasks)
     assert callable(story.recover_seed_tasks)
     assert callable(story.recover_patch_tasks)
+    squirt_story = story.quest_prototype(story.quests['squirt_quest_03'])
+    assert squirt_story['endConditionList'][0]['conditionDefinitionId'] == 'CID_MINIGAME_FINISHED_COUNT'
     assert 'ET_RARE_PLANT' not in actions.HARVESTABLE
     assert 'ET_PATCH' not in worlddef.PRODUCES
     p = {'id':'coral_check','growingCycles':3,'growingCycleCost':{'energy':30},
@@ -51,4 +53,5 @@ def verify():
             'rare_growth':'passed','production_time_metadata':'passed','daily_rewards':'passed',
             'fish_visibility':'included','mouse_wheel_zoom':'included','empty_patch_shop_labels':'passed',
             'crab_pearl_rewards':'passed','patch_quest_recovery':'included',
-            'rare_plant_quest_navigation':'included','nursery_catalogue_cleanup':'included'}
+            'rare_plant_quest_navigation':'included','nursery_catalogue_cleanup':'included',
+            'hide_and_seek_story_completion':'included'}

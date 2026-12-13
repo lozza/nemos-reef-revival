@@ -353,6 +353,10 @@ def main():
             if t['cid'] == 'CID_PATTERN':
                 pattern_ids.add(str(params[1]))
             e['tasks'].append({'textKey': t.get('textId') or MISSION_TASK_KEY, 'cid': t['cid'], 'params': params})
+        if qid == 'squirt_quest_03':
+            # CID_MINIGAME fires for each found fish. The story must wait for
+            # QuestMinigame::finish, otherwise its ending interrupts the round.
+            e['tasks'][0]['cid'] = 'CID_MINIGAME_FINISHED_COUNT'
         if q['type'] == 'HOMEWORK':
             e['descKey'] = q['descriptionStringId']
         rw = oldq.get('reward') or q.get('reward_story_json')

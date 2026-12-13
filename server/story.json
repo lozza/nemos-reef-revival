@@ -960,7 +960,7 @@
    "tasks": [
     {
      "textKey": "STR_SQUIRT_QUEST_03_TASK_01",
-     "cid": "CID_MINIGAME",
+     "cid": "CID_MINIGAME_FINISHED_COUNT",
      "params": [
       "questGame_Squirt",
       1
