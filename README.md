@@ -17,7 +17,7 @@ New builds offer updates when you open the game. Beta 1 needs one manual upgrade
 
 **[Linux download and three-step setup](LINUX.md)**
 
-Tested on Bazzite with an RTX 3080, including gameplay and text entry.
+Includes the Windows gameplay fixes and an updater. Older Linux builds need one manual download.
 No Android device, Python or Docker setup needed.
 
 ## Play on Android

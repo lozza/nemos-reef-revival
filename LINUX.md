@@ -1,6 +1,6 @@
 # Linux version
 
-Download: [Linux release](https://github.com/lozza/nemos-reef-revival/releases/tag/linux-2026.12.05)
+Download: [Linux version](https://github.com/lozza/nemos-reef-revival/releases/download/linux-2026.12.13/NemosReef-Linux-x86_64.tar.gz)
 
 1. Extract the download.
 2. Put your original Android 1.8.1 APK inside the NemosReef folder.
@@ -13,10 +13,14 @@ Download: [Linux release](https://github.com/lozza/nemos-reef-revival/releases/t
 
 First load can take a few minutes. No Python or Docker needed.
 
+Includes the economy, fish visibility, quest and Nursery fixes from Windows beta 5.
+
+**Updating:** close the old game, extract this download into a new folder, then add your APK and optional music. Your reef stays in the same save folder. This version will offer future updates when you open it.
+
 Age/name: click the box, type in the Text entry window, then choose Done.
 F11: fullscreen. Close the game window to quit.
 
-Tested on Bazzite with an RTX 3080. Experimental Linux x86_64 build.
+Experimental Linux x86_64 build. Runtime checked on Ubuntu 22.04 and 24.04; the latest fixes still need gameplay testing on Linux.
 Requires glibc 2.36+, OpenGL 2.1 and X11/XWayland.
 Your original APK is not included.
 
@@ -29,3 +33,5 @@ Then restart the game. Music is optional.
 
 Saves: ~/.local/share/nemos-reef/work/play
 Back up that folder with the game closed. Never run two copies at once.
+
+[Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/linux-2026.12.13) · [Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438)
