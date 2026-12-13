@@ -35,6 +35,7 @@ def verify():
     economy.balance_prototype(p,{'price':{'virtualMoney':100},'level':10},'revival')
     assert p['producingTime'] == {'duration':14400000,'timeWarp':7}
     reef = actions.Reef(actions.Prototypes({'revivalEconomy':'revival'}))
+    assert callable(reef.restore_anemone)
     w = {'dailyTapDay':time.strftime('%Y-%m-%d'),'status':{'level':10,'tapRewardsCount':2}}
     assert reef.a_dailyTapReward(w,{},0)['reward']['hardMoney'] == 3
     try:
@@ -54,4 +55,4 @@ def verify():
             'fish_visibility':'included','mouse_wheel_zoom':'included','empty_patch_shop_labels':'passed',
             'crab_pearl_rewards':'passed','patch_quest_recovery':'included',
             'rare_plant_quest_navigation':'included','nursery_catalogue_cleanup':'included',
-            'hide_and_seek_story_completion':'included'}
+            'hide_and_seek_story_completion':'included','complete_anemone_artwork':'included'}

@@ -214,10 +214,10 @@ class Game:
         with zipfile.ZipFile(args.apk) as z:
             self.bundles = json.loads(z.read('assets/bundle.json'))
             self.economy_assets = economy_ui.build(z, revival=self.story.economy_mode == 'revival')
-            # The designed starting layout; nemo_2/_3 are later upgrade stages of the same anemone and
-            # Peach's house belongs to a later area.
+            # Nemo's three colocated entities are the base, tentacles and front
+            # rim of one anemone. Peach's house belongs to a later area.
             self.starter = [e for e in iscn.entities(z.read('assets/level.iscn'))
-                            if e['ipro'][:-5] not in ('spec_house_nemo_2', 'spec_house_nemo_3', 'spec_house_peach')]
+                            if e['ipro'][:-5] != 'spec_house_peach']
         if args.reset_all:
             with self.store.lock, self.store.db:
                 self.store.db.execute('DELETE FROM worlds')
@@ -381,6 +381,7 @@ class Game:
                         economy.migrate_progression(w, self.reef.protos, self.story.quests, now_ms())
                         economy.start_session(w)
                     self.reef.refresh(w, now_ms())
+                    self.reef.restore_anemone(w)
                     # "age" (ActionStartGame): 1 = under the age limit the player entered, 2 = at or over it
                     if req.get('age') in (1, 2):
                         w['kids'] = req['age'] == 1

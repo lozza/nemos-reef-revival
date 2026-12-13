@@ -204,6 +204,20 @@ class Reef:
         return e
 
     # ------------------------------------------------------------ actions
+    def restore_anemone(self, w):
+        """Restore missing artwork layers of Nemo's house without quest/reward events."""
+        # Locate through the prototype's actual collection rather than assuming
+        # a save schema name. Unknown/custom prototypes are left alone.
+        collection, _ = self.protos.get('spec_house_nemo')
+        houses = w.get(collection, []) if collection else []
+        base = next((e for e in houses if e.get('prototypeId') == 'spec_house_nemo'), None)
+        if not base or 'position' not in base:
+            return
+        for pid in ('spec_house_nemo_2', 'spec_house_nemo_3'):
+            if not any(e.get('prototypeId') == pid for e in houses):
+                position = base['position']
+                self.add_entity(w, pid, position['x'], position['z'], bool(position.get('transform', 0)))
+
     def apply(self, w, action, now):
         """Returns the reaction for one action (always with resultCode)."""
         name = action.get('action')

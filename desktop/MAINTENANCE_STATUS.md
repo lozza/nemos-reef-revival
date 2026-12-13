@@ -1,5 +1,25 @@
 # Desktop maintenance — 12 December 2026
 
+## Anemone artwork and remaining Nursery performance — 13 December
+
+The starting scene places spec_house_nemo, spec_house_nemo_2 and
+spec_house_nemo_3 at the same tile. Decoding their original sprite rectangles
+confirms they are the base, yellow tentacles and foreground rim, rather than
+successive upgrades. The server incorrectly removed the last two pieces.
+New reefs now receive all three; startgame adds only missing layers to older
+reefs, preserving existing entities, currencies and quest progress. The original
+client renders the repaired house correctly in an isolated copied reef.
+
+The remaining Nursery delay is not claimed fixed. Current-source tests load
+all five tabs in about 25 seconds on the first pass, then roughly 2 seconds
+for cached repeat visits with stable card/heap counts. Profiling adds overhead;
+those timings must not be compared directly with profiled experimental runs.
+General-channel reports include beta 6 on a Ryzen 7 3800X/RTX 2070 Super/64 GB
+system with current drivers, and the user confirms Linux eventually recovers.
+The compiled/JIT path is active. A private short-copy experiment did not give
+a convincing improvement and is not enabled in release source. Whole-game
+CPU overhead and repeated UI asset loading still need investigation.
+
 Verified against GitHub before starting this branch:
 
 - Public Windows: `windows-v0.1.0-beta.1`, published 5 December, source `dbc985b`.
