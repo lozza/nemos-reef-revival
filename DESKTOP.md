@@ -1,6 +1,6 @@
 # Play on Windows
 
-[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.5/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
+[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.6/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
 
 You'll need 64-bit Windows (Intel/AMD) and your original **Android 1.8.1 APK**.
 
@@ -20,7 +20,7 @@ Your reef saves automatically. Android/Docker saves are separate.
 
 If you're on beta 1, download this version once to get that feature. Close the old game first.
 
-Beta 5 fixes old Nursery cards building up in the background when its catalogue refreshes. The rare-plant quest arrow and Patch quest fixes are included too.
+Beta 6 stops the Hide and Seek story ending before the round is finished. The earlier Nursery, rare-plant quest arrow and Patch fixes are included too.
 
 <details>
 <summary>Backups and known issues</summary>
@@ -33,4 +33,4 @@ The Nursery can still look wrong or run slowly. Press **Back** if you get stuck.
 
 </details>
 
-Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.5)
+Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.6)
