@@ -17,6 +17,9 @@ def install(runtime):
     runtime.machine.ctl_remove_cache(address, address + len(new))
     from quest_navigation import install as install_quest_navigation
     install_quest_navigation(runtime)
+    from nursery_catalog import install as install_nursery_catalog
+    install_nursery_catalog(runtime)
     runtime.gameplay_compatibility = {'fish_visible_when_zoomed_out': True,
                                      'quest_navigation': runtime.quest_navigation,
+                                     'nursery_catalog': runtime.nursery_catalog,
                                      'patches': [hex(address)]}

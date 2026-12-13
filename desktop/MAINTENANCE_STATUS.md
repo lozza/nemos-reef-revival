@@ -64,3 +64,27 @@ Private screenshots and copied saves stay outside the public repository.
 
 This is a desktop client fix, shared by Windows/Linux source. Android would need
 a corresponding APK patch; updating only its backend will not fix this shortcut.
+
+## Nursery catalogue cleanup — 13 December
+
+The original asyncPrototypeLoadingFinished callback reruns
+initPrototypesForEachCategory. This resets the loading cursor/card pointer
+vectors without deleting the ShopItems still owned by each ShopSpringArea.
+An isolated real-client test replaying that callback across all tabs confirmed
+28 -> 56 -> 84 children in a 28-card tab, and guest heap usage of approximately
+28.1 -> 36.6 -> 45.2 MB. Ordinary cached reopenings without a catalogue refresh
+were fairly steady; the exact sequence behind every reported long wait has not
+been confirmed. Do not claim every Nursery loading delay is resolved.
+
+The desktop guard disposes owned cards using the original Panel::disposeAll
+before the catalogue-reset call site forgets their pointers. It does not patch
+ShopCategory destruction, whose parent may already have freed the area. Original
+catalogue filtering, prices, unlocks, sorting and incremental loading continue.
+In the first repeated real-client comparisons the fixed tab remains at 28 cards
+and roughly 28 MB rather than accumulating another full set on refresh.
+
+All 96 shared tests pass. The new regression executes the actual Thumb guard in
+Unicorn and Dynarmic, including repeated resets, null areas, stack/callee-saved
+register preservation and refusing unsupported client code. Windows and Linux
+share this client-memory change; Android APKs and public Linux downloads are not
+automatically changed. Private copied saves and screenshots are not published.
