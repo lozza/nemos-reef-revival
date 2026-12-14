@@ -205,6 +205,10 @@ def launch(args):
                 'direct_vertices': runtime.direct_vertices,
                 'direct_vertex_draws': getattr(runtime, 'direct_vertex_draws', 0),
                 'direct_client_attributes': getattr(runtime, 'direct_client_attributes', 0)}
+            report['palette_skinning'] = {
+                'native_enabled': runtime.palette.native_transform is not None,
+                'native_batches': runtime.palette.native_batches,
+                'native_vertices': runtime.palette.native_vertices}
             report['timer'] = {'reusable': runtime.reusable_timer,
                                'stops': runtime.slice_timer.stops if runtime.slice_timer else 0}
             if getattr(runtime,'_native_bridge',None) is not None:

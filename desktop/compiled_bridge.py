@@ -400,6 +400,8 @@ class NativeBridge:
         self.previous_events = runtime.gl_events
         runtime.gl_events = NativeEvents(self,self.previous_events)
         runtime._native_bridge = self
+        if os.environ.get('NEMO_NATIVE_SKINNING') != '0':
+            runtime.palette.enable_native(self.library)
         if self.client_state_supported:
             self.client_pending = self.library.nemo_client_pending(self.context)
             self.library.nemo_client_enable(self.context,int(self.client_state_enabled))
@@ -611,6 +613,7 @@ class NativeBridge:
         runtime.gl_events = events
         runtime._gl_events_total += total
         runtime._native_bridge = None
+        runtime.palette.native_transform = None
         if self.string_mirror is not None:
             self.string_mirror.close()
             self.string_mirror = None

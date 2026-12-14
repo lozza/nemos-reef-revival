@@ -19,7 +19,9 @@ def install(runtime):
     install_quest_navigation(runtime)
     from nursery_catalog import install as install_nursery_catalog
     install_nursery_catalog(runtime)
+    from squirt_recovery import install as install_squirt_recovery
     runtime.gameplay_compatibility = {'fish_visible_when_zoomed_out': True,
+                                     'squirt_idle_result_guard': install_squirt_recovery(runtime),
                                      'quest_navigation': runtime.quest_navigation,
                                      'nursery_catalog': runtime.nursery_catalog,
                                      'patches': [hex(address)]}

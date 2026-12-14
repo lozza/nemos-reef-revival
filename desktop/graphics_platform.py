@@ -194,6 +194,7 @@ class GraphicsPlatform(CooperativePlatform):
                 return
         data = {}
         snapshots = {}
+        packed_backings = {}
         sizes = VERTEX_SIZES
         for key in self.enabled_attributes:
             attribute = self.attributes.get(key)
@@ -226,19 +227,26 @@ class GraphicsPlatform(CooperativePlatform):
             for token in (0x8844, 0x86ad):
                 if self.attribute_key(token) not in data:
                     raise RuntimeError("matrix palette draw without index and weight arrays")
-            positions = decoded(self.attribute_key(0x8074))
-            palette_indices = decoded(self.attribute_key(0x8844))
-            weights = decoded(self.attribute_key(0x86ad))
-            normals = decoded(self.attribute_key(0x8075)) if self.attribute_key(0x8075) in data else None
-            result = self.palette.transform_indexed(indices, positions, palette_indices, weights, normals,
-                                                   reuse=self.reuse_palette_vertices)
+            vertex_key, index_key, weight_key, normal_key = (
+                self.attribute_key(token) for token in (0x8074, 0x8844, 0x86ad, 0x8075))
+            packed = (self.palette.packed_positions(len(indices), data[vertex_key], data[index_key],
+                                                   data[weight_key]) if normal_key not in data else None)
+            if packed is not None:
+                packed_backings[vertex_key] = packed
+                data[vertex_key] = (4, 0x1406, ())
+            else:
+                positions, palette_indices, weights = (decoded(key) for key in
+                                                       (vertex_key, index_key, weight_key))
+                normals = decoded(normal_key) if normal_key in data else None
+                result = self.palette.transform_indexed(indices, positions, palette_indices, weights, normals,
+                                                       reuse=self.reuse_palette_vertices)
+                data[vertex_key] = (4, 0x1406, [struct.pack("<4f", *value[0]) for value in result])
+                if normals is not None:
+                    data[normal_key] = (3, 0x1406, [struct.pack("<3f", *value[1]) for value in result])
+                    snapshots.pop(normal_key, None)
             self.palette_vertices_transformed += self.palette.last_transform_count
             self.palette_vertices_reused += len(indices) - self.palette.last_transform_count
-            data[self.attribute_key(0x8074)] = (4, 0x1406, [struct.pack("<4f", *value[0]) for value in result])
-            snapshots.pop(self.attribute_key(0x8074), None)
-            if normals is not None:
-                data[self.attribute_key(0x8075)] = (3, 0x1406, [struct.pack("<3f", *value[1]) for value in result])
-                snapshots.pop(self.attribute_key(0x8075), None)
+            snapshots.pop(vertex_key, None)
         host = self.graphics
         retained = []
         previous_matrix = None
@@ -248,7 +256,9 @@ class GraphicsPlatform(CooperativePlatform):
                 token, unit = key
                 if token in (0x8844, 0x86ad, 0x8b9c):
                     continue
-                if key in snapshots:
+                if key in packed_backings:
+                    backing = packed_backings[key]
+                elif key in snapshots:
                     backing = snapshots[key].backing(count, kind)
                     if kind == 0x140c:
                         kind = 0x1406
@@ -293,11 +303,14 @@ class GraphicsPlatform(CooperativePlatform):
             host.checked("glClientActiveTexture", None, (U,), (self.client_texture,))
 
     def bind_import(self, name, args):
+        if not name.startswith("gl"):
+            # Non-graphics imports do not read or modify the GL shadow. Pending
+            # updates are synchronized before the next Python GL call or when
+            # the CPU slice ends, including when a guest worker yields.
+            return super().bind_import(name, args)
         bridge = getattr(self, '_native_bridge', None)
         if bridge is not None and getattr(bridge, 'client_state_supported', False):
             bridge.sync_client_state()
-        if not name.startswith("gl"):
-            return super().bind_import(name, args)
         if bridge is not None:
             if not bridge.in_fallback:
                 bridge.record(name,args)

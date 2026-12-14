@@ -16,6 +16,7 @@ import os
 import random
 import sqlite3
 import string
+import sys
 import threading
 import time
 import traceback
@@ -382,6 +383,7 @@ class Game:
                         economy.start_session(w)
                     self.reef.refresh(w, now_ms())
                     self.reef.restore_anemone(w)
+                    self.recover_squirt_round(w, now_ms())
                     # "age" (ActionStartGame): 1 = under the age limit the player entered, 2 = at or over it
                     if req.get('age') in (1, 2):
                         w['kids'] = req['age'] == 1
@@ -464,6 +466,20 @@ class Game:
                     self.store.save_world(uid, w)
         return json.dumps(self.envelope(body, req)).encode('utf-8'), 'application/json'
 
+    def recover_squirt_round(self, world, now):
+        if not self.windows_squirt_recovery():
+            return
+        status = world['status']
+        started = status.get('squirtStarted', 0)
+        stopped = status.get('lastSquirt', 0)
+        if ((stopped and stopped >= started)
+                or (started and now - started >= worlddef.SQUIRT_INTERVAL * 1000)):
+            self.story.reset_squirt_round(world)
+
+    @staticmethod
+    def windows_squirt_recovery():
+        return sys.platform == 'win32' and getattr(sys, 'frozen', False)
+
     def reaction(self, w, action, stamp=None, exchange_client=False):
         if action.get('action') == 'resumeGame':
             if w is not None:
@@ -483,12 +499,23 @@ class Game:
                 return dict(economy.exchange(w, d, stamp, action.get('aid'), now_ms(),
                                              self.story.economy_mode), aid=action.get('aid'))
             if name == 'questTaskSetState':
+                status = w['status']
+                if self.windows_squirt_recovery() and status.get('lastSquirt') and not status.get('squirtStarted'):
+                    entry = self.story.find(w, d.get('id'))
+                    if entry and self.story.is_squirt(entry['prototypeId']) and entry['state'] == quests.OFFERED:
+                        return dict(ok, data={'questFinished': False})
                 return dict(ok, data=self.story.task_state(w, d, lambda q, r: self.quest_done(w, q, r)))
             if name == 'questStart':
                 e = self.story.find(w, d.get('id'))
                 if e and self.story.is_squirt(e['prototypeId']):
                     w['status']['squirtStarted'] = now_ms()  # a game of Hide and Seek begins
                 self.story.start(w, d)
+                return ok
+            if name == 'squirtFailed' and self.windows_squirt_recovery():
+                status = w['status']
+                if status.get('squirtStarted') or not status.get('lastSquirt'):
+                    self.reef.apply(w, action, now_ms())
+                self.story.reset_squirt_round(w)
                 return ok
             if name == 'questBuyHint':
                 self.story.buy_hint(w, d, self.reef.pay)
@@ -730,6 +757,8 @@ class Game:
         self.reef.earn(w, reward)
         if self.story.is_squirt(q['id']):  # won: Squirt rests before the next game
             w['status']['lastSquirt'] = now_ms()
+            if self.windows_squirt_recovery():
+                w['status']['squirtStarted'] = 0
         fish_list = list(q.get('grantFish', []))
         if q.get('challengeFish'):  # a weekend challenge: the next of the 2014 challenge fish not in the reef yet
             pools = self.story.data.get('challengeFish', {})

@@ -373,6 +373,16 @@ class Story:
         return q.get('type') == 'SQUIRT_MINIGAME' and any(
             t['cid'] == 'CID_MINIGAME' and t['params'][:1] == ['questGame_Squirt'] for t in q.get('tasks', []))
 
+    def reset_squirt_round(self, world):
+        """Return Squirt's saved minigame to an offer after the round ends."""
+        world['status']['squirtStarted'] = 0
+        for entry in world.get('quests', []):
+            qid = entry['prototypeId']
+            if self.is_squirt(qid):
+                entry['state'] = OFFERED
+                entry['tasks'] = [{'tid': index, 'progress': {}}
+                                  for index, _ in enumerate(self.quests[qid]['tasks'], 1)]
+
     def quest_prototype(self, q):
         if self.kids and q.get('kids'):
             k = q['kids']

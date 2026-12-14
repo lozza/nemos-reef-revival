@@ -4,6 +4,8 @@ Matrices use OpenGL column-major storage. Positions become eye coordinates;
 normals use the weighted inverse-transpose option permitted by the extension.
 https://registry.khronos.org/OpenGL/extensions/OES/OES_matrix_palette.txt
 """
+import ctypes as C
+
 IDENTITY = tuple(float(i % 5 == 0) for i in range(16))
 
 
@@ -42,6 +44,9 @@ class Palette:
         self.enabled = False
         self.matrix_mode = 0x1700
         self.last_transform_count = 0
+        self.native_transform = None
+        self.native_batches = self.native_vertices = 0
+        self.native_matrices = (C.c_double * (self.capacity * 16))(*(IDENTITY * self.capacity))
 
     def select(self, index):
         if not 0 <= index < self.capacity:
@@ -52,6 +57,41 @@ class Palette:
         if len(matrix) != 16:
             raise ValueError("palette matrix must contain 16 floats")
         self.matrices[self.current] = tuple(matrix)
+        for i, value in enumerate(matrix):
+            self.native_matrices[self.current * 16 + i] = value
+
+    def enable_native(self, library):
+        function = getattr(library, 'nemo_skin_positions', None)
+        self.native_transform = None
+        if function is not None:
+            function.argtypes = [C.c_uint32]*3 + [C.c_void_p]*5
+            function.restype = C.c_int
+            self.native_transform = function
+
+    def packed_positions(self, vertex_count, positions, indices, weights):
+        """Return a retained float buffer, or None for the reference path."""
+        if self.native_transform is None or not vertex_count:
+            return None
+        dimensions, kind, vertices = positions
+        units, index_kind, index_rows = indices
+        weight_units, weight_kind, weight_rows = weights
+        if (kind != 0x1406 or index_kind != 0x1401 or weight_kind != 0x1406
+                or not 2 <= dimensions <= 4 or not 1 <= units <= self.vertex_units
+                or units != weight_units or not 0 < vertex_count <= 1_000_000):
+            return None
+        rows = (vertices,index_rows,weight_rows)
+        sizes = (dimensions*4,units,units*4)
+        if any(len(group)!=vertex_count or any(len(row)!=size for row in group)
+               for group,size in zip(rows,sizes)):
+            return None
+        buffers = [b''.join(group) for group in rows]
+        output = (C.c_float * (vertex_count*4))()
+        if not self.native_transform(vertex_count,dimensions,units,self.native_matrices,*buffers,output):
+            return None
+        self.last_transform_count = vertex_count
+        self.native_batches += 1
+        self.native_vertices += vertex_count
+        return output
 
     def transform(self, vertex, indices, weights, vertex_normal=None):
         if not 1 <= len(indices) <= self.vertex_units or len(indices) != len(weights):

@@ -1,11 +1,67 @@
 #include "native_draw.h"
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
+#include <float.h>
 #ifdef _WIN32
 #define GLAPI __stdcall
 #else
 #define GLAPI
 #endif
+
+/* Packed CPU skinning for the common float-position/byte-index/float-weight
+   case. No guest pointers or GL state are touched. Validate the entire batch
+   before transforming. Output is private scratch space and discarded on failure;
+   unsupported data keeps the Python path intact without changing GL state. */
+static double sum4(double a, double b, double c, double e) {
+    double values[4] = {a,b,c,e}, sum = 0, correction = 0;
+    int i;
+    for (i=0;i<4;++i) {
+        double x=values[i], next=sum+x;
+        correction += fabs(sum)>=fabs(x) ? (sum-next)+x : (x-next)+sum;
+        sum=next;
+    }
+    return sum+correction;
+}
+
+NEMO_STRING_API int nemo_skin_positions(uint32_t count, uint32_t dimensions,
+    uint32_t units, const double *matrices, const unsigned char *positions,
+    const unsigned char *indices, const unsigned char *weights, float *output) {
+    uint32_t i,j,k;
+    if (count>1000000 || dimensions<2 || dimensions>4 || units<1 || units>3 ||
+        !matrices || !positions || !indices || !weights || !output) return 0;
+    for (i=0;i<512;++i)
+        if (!isfinite(matrices[i]) || fabs(matrices[i])>FLT_MAX) return 0;
+    for (i=0;i<count;++i) {
+        float v,w;
+        for (j=0;j<dimensions;++j) {
+            memcpy(&v,positions+4*((size_t)i*dimensions+j),4);
+            if (!isfinite(v)) return 0;
+        }
+        for (j=0;j<units;++j) {
+            if (indices[(size_t)i*units+j]>=32) return 0;
+            memcpy(&w,weights+4*((size_t)i*units+j),4);
+            if (!isfinite(w)) return 0;
+        }
+    }
+    for (i=0;i<count;++i) {
+        double v[4]={0,0,0,1}, result[4]={0,0,0,0};
+        for (j=0;j<dimensions;++j) {
+            float x; memcpy(&x,positions+4*((size_t)i*dimensions+j),4); v[j]=x;
+        }
+        for (j=0;j<units;++j) {
+            const double *m=matrices+16*indices[(size_t)i*units+j];
+            float w; memcpy(&w,weights+4*((size_t)i*units+j),4);
+            for (k=0;k<4;++k)
+                result[k] += (double)w*sum4(m[k]*v[0],m[k+4]*v[1],m[k+8]*v[2],m[k+12]*v[3]);
+        }
+        for (k=0;k<4;++k) {
+            if (!isfinite(result[k]) || fabs(result[k])>FLT_MAX) return 0;
+            output[(size_t)i*4+k]=(float)result[k];
+        }
+    }
+    return 1;
+}
 
 typedef void (GLAPI *Bind)(uint32_t, uint32_t);
 typedef void (GLAPI *Unit)(uint32_t);
