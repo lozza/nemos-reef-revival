@@ -1,6 +1,6 @@
 # Play on Windows
 
-[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.7/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
+[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.8/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
 
 You'll need 64-bit Windows (Intel/AMD) and your original **Android 1.8.1 APK**.
 
@@ -33,4 +33,4 @@ The Nursery can still look wrong or run slowly. Press **Back** if you get stuck.
 
 </details>
 
-Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.7)
+Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.8)
