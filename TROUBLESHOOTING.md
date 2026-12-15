@@ -1,15 +1,10 @@
 # Troubleshooting
 
-[All guides](README.md)
-
 ## Port is already allocated
 
 Something else on the server is already using that port.
 
-In Portainer, go to **Containers** and check **Published Ports** to see what.
-If it's an old Nemo stack, stop that one first. Leave anything else alone.
-
-Otherwise, pick a free port. For example, **if 8081 is free**:
+In Portainer, check **Containers → Published Ports**. If an old Nemo stack has the port, stop that stack. If you're keeping the service that uses the port, pick a free one for Nemo. For example, if 8081 is free:
 
 ```yaml
 ports:
@@ -35,9 +30,7 @@ If you're using a shared folder, the server (user and group 10001:10001)
 needs permission to write to it, and to any `nemo.db` already in it.
 [Set folder permissions](SHARES.md#2-allow-the-server-to-save).
 
-If SSH says **“appuser is not in the sudoers file”**, trying `sudo` again
-won't help. Use the temporary setup stack in that guide instead, through
-Portainer or OMV.
+If your SSH account lacks sudo access, use the temporary setup stack from the same guide through Portainer or OMV.
 
 ## The game cannot connect
 
@@ -91,11 +84,10 @@ path doesn't move your save for you.
 
 ## Reporting a game problem
 
-Say what you did, what you expected, what happened instead, and which server
-version you're on. The server log is `requests.log`, next to `nemo.db`.
+Open a post in [Discord's bug-report forum](https://discord.com/channels/1563263515261800500/1563320294930784438). Include your platform, the version you're running and what you did just before the problem. For Android server issues, include the server version if you know it. The server log is `requests.log`, next to `nemo.db`.
 You can also see the logs in Portainer or OMV, or with
 `docker compose logs --tail=50 nemo`.
 
-Logs can include player names and IDs, so check them before you share.
+Remove player names and IDs from logs before posting them.
 For more detailed logs from the game itself, see
 [Android game logs](DEVELOPMENT.md#android-game-logs).

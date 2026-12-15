@@ -1,36 +1,21 @@
 # Play on Windows
 
-[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.8/NemosReef-Windows-x64.zip) · [Linux version](LINUX.md) · [All guides](README.md)
+[Download the Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.8/NemosReef-Windows-x64.zip)
 
-You'll need 64-bit Windows (Intel/AMD) and your original **Android 1.8.1 APK**.
+The game runs on 64-bit Windows PCs with an Intel or AMD processor. You'll need your original Android 1.8.1 APK.
 
-1. Download the ZIP and choose **Extract All**.
-2. Put your APK beside **NemosReef.exe**. Name it **nemo.apk**.
-3. Open **NemosReef.exe**.
+1. Right-click the ZIP and choose **Extract All**.
+2. Copy your APK into the extracted folder, beside `NemosReef.exe`, and name it `nemo.apk`.
+3. Open **NemosReef.exe**. Give it a few minutes the first time it loads.
 
-Loading can take a few minutes. Everything runs on your PC.
+Click to select, drag to move around the reef and use the mouse wheel to zoom. **F11** switches fullscreen on and off. If you have the music, put `music0.mp3` through `music3.mp3` (or the matching `.ogg` files) in the `music` folder beside the game and restart it.
 
-**Music:** put your own `music0.mp3` through `music3.mp3` in the **music** folder, then restart. Matching `.ogg` files work too.
+## Updates and saves
 
-**Controls:** click to select, drag to move, mouse wheel to zoom, **F11** for fullscreen.
+The game checks for updates when you open it. You can keep using the same shortcut after updating. If you're still on beta 1, close the game and follow the steps above in a new folder to get the updater. Copy your optional music across too.
 
-Your reef saves automatically. Android/Docker saves are separate.
+Your reef saves automatically. To make a backup, close the game and copy `%LOCALAPPDATA%\NemosReef\work\play`.
 
-**Updating:** the game will ask when a new version is available. Accept it and keep using your usual shortcut. Your save, APK and music stay where they are.
+Beta 8 is out for testing. It includes changes to reduce Nursery delays and stop Hide and Seek from showing a failure on startup. A large Nursery tab may still take a few seconds the first time it opens. If you get stuck there, try **Back**.
 
-If you're on beta 1, download this version once to get that feature. Close the old game first.
-
-Beta 7 restores the missing yellow tentacles on Nemo's anemone, including existing reefs. Earlier fixes are included. Nursery loading and general slowness still need work.
-
-<details>
-<summary>Backups and known issues</summary>
-
-To back up, close the game and copy `%LOCALAPPDATA%\NemosReef\work\play`.
-
-The Nursery can still look wrong or run slowly. Press **Back** if you get stuck. Some quest counters need a restart to catch up.
-
-[Report a bug in Discord](https://discord.com/channels/1563263515261800500/1563320294930784438) · [GitHub issues](https://github.com/lozza/nemos-reef-revival/issues)
-
-</details>
-
-Game files and music are not included. [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.8)
+[Beta 8 release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.8) · [Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438) · [All guides](README.md)

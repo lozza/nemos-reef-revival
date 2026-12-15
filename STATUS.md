@@ -1,55 +1,21 @@
-# Game status and playing
+# Game status
 
-[All guides](README.md)
+## Windows and Linux
 
-The server is still early. It's been played on a real Fire 7 tablet, but
-parts of the game are still being rebuilt. Back up your reef before updating.
+The [Windows beta](DESKTOP.md) and [Linux build](LINUX.md) are available. On both platforms, opening a large Nursery tab can take a while. There are also reports of rendering problems in the Nursery and quest counters catching up after a restart.
 
-For the changes I've made to the original game, see
-[Changes from the original game](CHANGES.md).
+The Windows beta has newer Nursery and Hide and Seek changes that still need player testing. Check the release notes in each platform's guide to see which fixes are in your build.
 
-## Desktop version
+## Android and the server
 
-The [Windows beta](DESKTOP.md) is available. It includes mouse controls, wheel zoom, fullscreen, music support and automatic saves.
-Known issues include occasional Nursery rendering problems, quest counters that need a restart, and uneven performance.
-The [Linux release](LINUX.md) has been tested on Bazzite with an RTX 3080, including gameplay and text entry.
+You can save your reef, buy and grow plants, collect harvests and attract fish. The server has 210 story quests and 36 event quests. Mr. Ray's daily homework, treasure chests and Squirt's Hide and Seek become available as you progress. The [changes guide](CHANGES.md) covers restored events and the changes to how you earn and spend resources.
 
-Everything below is about the Android game and server.
-
-## What works
-
-- Logging in, saved reefs, buying, placing, feeding, moving and collecting.
-- The original starter reef.
-- Friends: add them by name, visit their reefs and help each other.
-- Story: 210 original quests plus 36 event quests, with the original text.
-- Shop items that unlock by level, Get It Early purchases and daily hidden-plant rewards.
-- Treasure chests after their tutorial, and Squirt's Hide and Seek after “Let's Play!”.
-- Vitality from plants and fish, with level caps, and upgraded plant Patches from about level 10.
-- Mr. Ray's daily homework from about level 9.
-- Seasonal events on their dates, plus other events on weekends from level 6.
-- Rebalanced economy: cheaper growing, bigger harvests from slow plants,
-  pearls from story quests and levelling up, affordable rare-fish feeding,
-  better mystery seeds and a sand dollar to algae exchange. See
-  [Revival economy](ECONOMY.md) and [balance examples](BALANCE.md).
-  I'll keep tweaking the numbers as people play more.
-
-## Still missing or not quite right
-
-Co-op quests aren't in yet. The Android Studio emulator can draw some sand
-paths white, but I haven't seen that on a real tablet.
+Co-op quests are still missing. Some sand paths can show up white in the Android Studio emulator. We've played the Android build on a Fire 7 tablet, but graphics can vary by device.
 
 ## Players and friends
 
-Each device is its own player. The first time you start the game, pick a
-player name. Names are unique, so if yours is taken, a number gets added.
+Each device gets its own player profile. If your chosen name is taken, the game adds a number. The age you choose sets the game's Kids edition, which has easier fish combinations, hints on guest missions and three extra quests. That takes effect the second time you open the game.
 
-The age you pick in the game switches on its Kids edition: easier fish
-combinations, hints on guest missions and three extra quests. It kicks in
-from the second time you open the game.
+To add a friend, open **Friends → Invite** and enter their player name. You both need to connect to the same server. You can visit their reef, help up to five times a day and see their sticker album and Vitality.
 
-To add a friend, go to **Friends → Invite** and type their player name.
-You both need to be on the same server. You can visit and help each other
-five times a day, and see each other's sticker album and Vitality.
-
-[Report a problem](TROUBLESHOOTING.md#reporting-a-game-problem) ·
-[Back up your reef](SAVES.md)
+[Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438) · [Back up your reef](SAVES.md)

@@ -2,17 +2,11 @@
 
 [All guides](README.md) · [Revival economy](ECONOMY.md)
 
-These numbers come from the game's code and an original Android 1.8.1 APK.
-“Classic” means this server's old rebuilt economy, not exactly how the
-original game was.
+These estimates use the settings from the server and an original Android 1.8.1 APK. “Classic” refers to the earlier server settings.
 
 ## Checking in twice a day
 
-This shows one fully grown plant, checked twice a day for 15 minutes, twelve
-hours apart. It's worked out over fourteen days, and the table shows the
-last day. Each plant holds one harvest at a time. Quests, upgrades, the
-exchange and purchases aren't counted. These are worked-out numbers, not
-measured on a tablet.
+The daily columns show what one fully grown plant would produce on day 14 if you checked it twice a day for 15 minutes, twelve hours apart. The model checks for a harvest once a minute during each visit. Each plant can hold one harvest. The figures exclude quests, upgrades and the exchange.
 
 | Plant | Classic harvest / wait | Revival harvest / wait | Classic/day | Revival/day |
 |---|---:|---:|---:|---:|
@@ -25,13 +19,7 @@ measured on a tablet.
 
 ## Example daily budgets
 
-These are example reefs, not a layout you have to use: five grown corals and
-two grown sand dollar plants, checked twice a day like above. The spending
-column covers growing three nursery plants at that level's highest cost, one
-Mystery Seed (180 algae) and feeding one one-pearl fish (250 algae). Buying
-the plants, and the seed's 150 sand dollars, are extra. It assumes you
-already own the fish and the plants are fully grown. Daily rewards and quests
-aren't counted.
+Each example has five fully grown corals and two fully grown sand dollar plants, checked twice a day. The algae budget covers growing three new Nursery plants at that level's highest cost, growing a Mystery Seed and feeding a fish that gives one pearl. The plant purchase prices and the seed's 150 sand dollars are separate. Quest and daily rewards are excluded.
 
 | Level | Coral ×5; coin plant ×2 | Algae/day | Sand dollars/day | Algae spent | Algae left |
 |---|---|---:|---:|---:|---:|
@@ -57,11 +45,7 @@ aren't counted.
 | 38 | 5 | 6.5 | 2 / 5 |
 | 51 | 7 | 9.1 | 2 / 4 |
 
-The daily pearls above were already in the game. The new ones are: one pearl
-for each level-up, three at every fifth level (or more, if that level already
-gave more), and two to four for each main story or Tank Gang quest from
-level 6. Side quests, story chats and repeatable quests don't give extra
-pearls.
+The table only counts daily rewards. You'll also earn pearls as you level up and finish eligible story or Tank Gang quests from level 6.
 
 There are 62 one-off quests that give pearls, 188 pearls in total. That
 includes the Kids edition versions, so one player can't get all of them.
@@ -74,30 +58,6 @@ plants and fish by playing. Rewards are always whole numbers.
 
 Premium nursery items still cost 3–25 pearls, and the guaranteed-rare seed is
 still 10. You can't swap sand dollars for pearls in this version. Pearls come
-from fish, quests and daily rewards. The algae exchange is just a top-up, and
-the budgets above don't use it.
+from fish, quests and daily rewards. The example budgets leave out the algae exchange.
 
-## Limits and trade-offs
-
-- Quick starter plants keep their rewards and timers. Collecting all the time
-  still earns the most, but later plants are now worth coming back for.
-- Growing a nursery plant never costs more than 25 × its unlock level in
-  algae. Because each feed costs the same whole number, it can come out up to
-  two algae cheaper.
-- Growing in the Nursery takes at most one hour, if you feed it as soon as
-  it's ready. Quicker plants stay quicker.
-- Slow plants never give less than before, and wait at most four hours. Faster
-  harvests give a bit less XP each (rounded down), so XP per hour never goes
-  up. If you play casually, you might still get more XP a day because you'll
-  be collecting more often.
-- Each plant holds one harvest, not a growing pile, so being away for days
-  doesn't earn you days of harvests.
-- You can't swap currencies back the other way. Selling something never gives
-  back more than its sand dollar price, and never gives back pearls. Speeding
-  up a pearl fish costs more pearls than it makes.
-- Your balances, plants, feeds and quest progress all stay. The first time you
-  connect, you get the new pearls for story quests you'd already finished,
-  but old feeding costs aren't refunded and old quests aren't paid again.
-- This is a first go at the balance, not weeks of players testing it. How your
-  reef is laid out, how much space you have, quest requirements and how often
-  you play will all change how quickly you progress.
+See the [economy guide](ECONOMY.md) for the growth and harvest caps, exchange limits and details for existing saves.

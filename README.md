@@ -1,52 +1,29 @@
 # Nemo's Reef Revival
 
-Play Nemo's Reef again. An unofficial fan project.
+Nemo's Reef Revival lets you play the original game again. The Windows and Linux versions run on your computer. To play on an Android phone or tablet, run the server at home and patch the game to connect to it.
 
-## Play on Windows
+You'll need your own copy of the original **Android 1.8.1 APK** whichever version you choose.
 
-**[Download Windows beta](https://github.com/lozza/nemos-reef-revival/releases/download/windows-v0.1.0-beta.8/NemosReef-Windows-x64.zip)**
+| Where you want to play | Where to start |
+| --- | --- |
+| Windows | [Windows download and setup](DESKTOP.md) |
+| Linux | [Linux download and setup](LINUX.md) |
+| Android | Set up a server on [Windows](WINDOWS.md), [Docker](DOCKER.md) or [OpenMediaVault](OMV.md), then [patch and install the APK](PATCHING.md). Your device needs to support 32-bit apps. |
 
-Extract the ZIP, add your original **Android 1.8.1 APK** as **nemo.apk**, then open **NemosReef.exe**.
-The first load can take several minutes.
+## What's changed
 
-New builds offer updates when you open the game. Beta 1 needs one manual upgrade.
-
-[Windows instructions](DESKTOP.md) · [Release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.8) · [Discord](https://discord.gg/2J3TqJn4jk)
-
-## Play on Linux
-
-**[Linux download and three-step setup](LINUX.md)**
-
-Includes the Windows gameplay fixes and an updater. Older Linux builds need one manual download.
-No Android device, Python or Docker setup needed.
-
-## Play on Android
-
-1. Set up your server: [Windows PC](WINDOWS.md), [Docker / NAS](DOCKER.md) or [OpenMediaVault](OMV.md).
-2. [Patch and install the APK](PATCHING.md).
-
-You'll need your own original Android 1.8.1 APK and a device that supports 32-bit apps.
-Keep the server running while you play.
-
-## Changes from the original
-
-Visible fish when zoomed out, pearls earned through play, cheaper growing and a sand dollar to algae exchange.
-[All changes](CHANGES.md) · [Economy](ECONOMY.md) · [Known issues](STATUS.md)
-
-## Screenshots
-
-Taken from the game running on an Android tablet.
+You can earn pearls from daily rewards, quests and levelling up. Plants are cheaper to grow, and you can spend spare sand dollars on algae. Small fish stay visible when you zoom out. See the [changes from the original game](CHANGES.md) or check [what still needs work](STATUS.md).
 
 ![A level 12 reef with corals, plants and fish](docs/screenshots/reef-overview.png)
 
-| Nursery | Sand dollars to algae |
-|---|---|
-| ![Plants available in the nursery](docs/screenshots/nursery.png) | ![Algae packs bought with sand dollars](docs/screenshots/algae-exchange.png) |
+| Nursery | Algae exchange |
+| --- | --- |
+| ![Plants in the Nursery](docs/screenshots/nursery.png) | ![Algae packs priced in sand dollars](docs/screenshots/algae-exchange.png) |
 
-## Help
+## Help and downloads
 
-[Backups](SAVES.md) · [Shared folders](SHARES.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Development](DEVELOPMENT.md)
+The [troubleshooting guide](TROUBLESHOOTING.md) covers installation and connection problems. If you're already playing, see [how to back up or move your reef](SAVES.md). Docker users can also [keep their saves in a shared folder](SHARES.md).
 
-For Android servers, use your home network or a private VPN. Leave port forwarding off.
+The [development guide](DEVELOPMENT.md) explains where the code lives and how to run the tests. This project is independent of Disney and Pixar.
 
-[Project website](https://nemos-reef-revival.pages.dev/). Independent of Disney and Pixar.
+[Website](https://nemos-reef-revival.pages.dev/) · [Releases](https://github.com/lozza/nemos-reef-revival/releases) · [Discord](https://discord.gg/2J3TqJn4jk)

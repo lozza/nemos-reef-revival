@@ -10,14 +10,7 @@ The main branch has the setup guides and Compose files.
 
 [Windows download and simple instructions](DESKTOP.md).
 
-The Windows beta runtime source, native wrappers and packaging script are on
-[release/windows-v0.1.0-beta.1](https://github.com/lozza/nemos-reef-revival/tree/release/windows-v0.1.0-beta.1).
-The tested Linux source and text-entry fix are on
-[release/linux-20261205](https://github.com/lozza/nemos-reef-revival/tree/release/linux-20261205).
-[Linux player instructions](LINUX.md).
-
-The downloads contain the runtime only. Players supply their own original APK and optional music.
-The `re-notes` ZIP remains the Android server and patcher.
+Use [Releases](https://github.com/lozza/nemos-reef-revival/releases) to find the current Windows and Linux builds and the corresponding source tags. Desktop packages contain the runtime. Players supply their own original APK and can add their own music. The `re-notes` ZIP contains the Android server and patcher.
 
 ## Source and tests
 
@@ -104,17 +97,9 @@ python patcher/patch_apk.py nemo.apk http://10.0.2.2:8080 --debug-log --emulator
 `--emulator` works around a graphics driver check that can crash the game on
 start. You don't need it on a real tablet.
 
-**Music (required):** the original APK has no background music. Follow
-[the music step](PATCHING.md#3-download-the-original-music-required)
-before patching. The patcher takes `music0` to `music3` as MP3 or Ogg. Add
-`--music music` when running it by hand. The Windows batch file finds the
-folder on its own. Check all four tracks were added. The repo doesn't
-include any music.
+**Music:** add `--music music` on the command line to include your own tracks. See [the file names and folder layout](PATCHING.md#3-add-music-if-you-have-it). The Windows batch file finds the folder automatically.
 
 ## Economy checks
-
-Run the tests with `python -m unittest discover -s tests -v`. They use
-made-up assets, so you don't need game files or saves.
 
 To rebuild the balance numbers from your own original APK:
 
@@ -145,12 +130,11 @@ Make the problem happen, then press Ctrl+C. Check the log before you share it.
 
 ## Reset tools
 
-⚠️ These delete things. Stop the server and [back up first](SAVES.md).
+Stop the server and [back up your saves](SAVES.md) before running a reset.
 
 - `reset-reef.bat` asks first, then deletes **every saved reef** but keeps
   the accounts.
 - `new-start.bat` asks first, then deletes **every account and reef**.
 - `reef-report.bat` writes a report of the fish and plants in saved reefs.
 
-They only work on the Windows server's data folder. They're not for moving
-or updating a Docker setup.
+These scripts use the Windows server's data folder.

@@ -2,10 +2,7 @@
 
 [All guides](README.md) · [Changes from the original game](CHANGES.md)
 
-You can't buy anything with real money any more, so I've rebalanced the game
-so you can earn what you need by playing: growing your reef, doing quests and
-attracting rare fish. Growing is cheaper and quicker, and pearls come from
-playing.
+The original game expected players to buy resources. In Revival, you can earn what you need from your reef, quests and daily rewards. Here's how the numbers work.
 
 ## Plants and harvests
 
@@ -50,19 +47,12 @@ pearls that way.
 
 Premium nursery items still cost **3–25 pearls**, and an Extraordinary Seed
 is still **10 pearls**. At level 10, the daily pearls alone get you a 10-pearl
-seed in four days, and quests and fish make that quicker. You can't swap sand
-dollars for pearls. Pearls come from playing.
-
-The pop-up that kept trying to sell you a premium rare seed is gone.
+seed in four days, and quests and fish make that quicker. The sand dollar exchange only sells algae.
 
 See [balance examples](BALANCE.md) for early, middle and later reefs, what you
 earn in a day, growing costs and how I worked the numbers out.
 
-**Updating?** Update the server, then patch your APK again with the latest
-[patcher](PATCHING.md) and install it over the top. Don't uninstall the old
-one. The exchange needs the new patch because the original screen only checks
-your pearls, whatever you're paying with. On an older patched APK, you still
-get the seed changes, but the exchange packs won't show up.
+If you're playing on Android, the algae exchange needs both the updated server and a recent [APK patch](PATCHING.md). Seed changes come from the server.
 
 ## Exchange sand dollars for algae
 
@@ -82,10 +72,7 @@ dollars. The limit resets at midnight UTC and counts across all your devices
 on the same account. Packs don't give XP or pearls. You can still get algae
 from your corals for free.
 
-The first time you open Treasures Cave, the game might show its old shop
-notice about real money. You can ignore it, there's nothing to buy with real
-money, and the packs cost sand dollars. The Algae, Pearls and Sand Dollars
-tabs are empty.
+Treasures Cave can still show the original real-money notice on your first visit. The exchange uses sand dollars, and the old Algae, Pearls and Sand Dollars tabs are empty.
 
 ## Growing seeds
 
@@ -102,13 +89,7 @@ Mystery Seeds in a row give you ordinary plants, the next Mystery Seed is
 guaranteed rare. Getting a rare plant starts the count again. Enigmatic and
 Extraordinary Seeds don't affect that count.
 
-The game decides whether it's rare first, then picks a plant from that group,
-so adding more plants to the game doesn't change your chance of a rare one.
-
-Plants you already have stay the same, and you keep the feeds you've paid
-for. If a stage you're part way through had a longer timer before, it gets
-shortened to match. Algae you've already spent isn't refunded, and grown
-plants aren't re-rolled.
+The game rolls for rarity first, then picks a plant from that group. If you already planted a seed, you keep the feeds you've paid for. If the new timer is shorter, the update scales the time left on your current stage down with it.
 
 ## Server setting
 
@@ -141,12 +122,7 @@ finished that now give pearls pay out those pearls once. Old quests don't
 replay, and their XP and other rewards aren't paid again. New level-ups give
 the new rewards, but past ones don't pay out again.
 
-Plant and fish timers that are already running get shorter if the new timer
-is shorter. Your balances, player, paid feeds and quest progress all stay.
+If a plant or fish has a shorter timer after the update, the time left on its current timer is reduced proportionally. Your balances, player, paid feeds and quest progress all stay.
 Old feeding costs aren't refunded. Switching to classic keeps anything you've
 already earned and any timers that were shortened. To go back exactly to how
 things were, restore a backup.
-
-This is a first go at the balance. I've worked the numbers through and tested
-them, but I'll need feedback from lots of different reefs and play styles to
-get it right.

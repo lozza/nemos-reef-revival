@@ -1,6 +1,6 @@
-# Saves, backups and moving servers
+# Back up or move your reef
 
-[All guides](README.md)
+If you play directly on a computer, use the [Windows](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md#updates-and-saves) or [Linux](https://github.com/lozza/nemos-reef-revival/blob/main/LINUX.md#updates-and-saves) save instructions. The rest of this guide is for the Android server.
 
 ## Where is my save?
 
@@ -10,18 +10,11 @@
 | Docker (normal setup) | `nemo.db` in the Docker volume `nemos-reef_reef-data` |
 | Docker with your own shared folder | `nemo.db` in the data folder you picked |
 
-`nemo.db` holds every player, reef and friend on that server. `requests.log`
-next to it is just a log, not your reef.
-
-Your tablet matters too. The game on it remembers who you are, so it can find
-your reef again. Backing up `nemo.db` doesn't back that up, so **never
-uninstall the game or clear its data**, and keep the same patching setup.
+The database holds the players, reefs and friends on your server. Your Android app also stores the login details it uses to find your reef. Keep the app installed and use the same signing setup when you update it.
 
 ## Back up
 
-Always stop the server before copying your save. Keep dated copies somewhere
-other than the server itself, and check the copy isn't empty before you
-start the server again.
+Stop the server before copying your save. Keep dated backups off the server and check each copy before starting the server again.
 
 **Windows:** close the black server window, copy the whole `server/data`
 folder somewhere safe, then start the server again.
@@ -39,8 +32,7 @@ docker run --rm --entrypoint cat --mount type=volume,source=nemos-reef_reef-data
 
 Check it worked and the file isn't empty, then start the stack again.
 
-⚠️ Don't delete the volume, and never run `docker compose down -v`. That
-wipes your saves. Only ever run one server on the same save at a time.
+`docker compose down -v` deletes the save volume. Keep it when removing or replacing a stack. Run only one server against a save at a time.
 
 ## Move from a Docker volume to a shared folder
 
@@ -116,7 +108,7 @@ finished without errors, remove its stack and start the game stack again.
 
 ## Update the server
 
-Back up first.
+Make a backup before updating.
 
 - **Portainer:** open the stack, click **Update the stack**, turn on
   **Re-pull image**, then deploy.
