@@ -1,92 +1,32 @@
-# Docker setup
+# Run the Android server with Docker
 
-[All guides](README.md)
+<a name="1-put-the-original-apk-on-your-server"></a>
 
-For Docker, Portainer and compatible NAS systems. The prebuilt image supports
-Linux AMD64 and ARM64. You do not need to build it or install Python or Java
-on the server.
+## 1. Copy your APK to the server
 
-## 1. Put the original APK on your server
+You can run the server on a NAS, mini PC or any other Docker host. The prebuilt image supports AMD64 and ARM64. The server reads the item definitions, text and starter reef from the original Android 1.8.1 APK. Copy your APK to the Docker host and note its full path, such as `/media/nemo/nemo.apk`. Use the path shown on the server itself. A Windows network path such as `\\NAS\share\nemo.apk` won't work here.
 
-Copy your original Android 1.8.1 APK onto the computer **running Docker**.
+<a name="2-copy-the-compose-file"></a>
+<a name="3-start-it"></a>
 
-For example, you might put it at `/media/nemo/nemo.apk`. Use your own actual
-path. A Windows network address such as `\\NAS\share\nemo.apk` is not a Linux
-server path.
+## 2. Start it
 
-The server reads item definitions, text and the starting reef from this file.
-It does not run the Android app.
+Open [compose.yaml](compose.yaml) or [copy the raw file](https://raw.githubusercontent.com/lozza/nemos-reef-revival/main/compose.yaml) and change `source: /path/to/nemo.apk` to the APK's full path. The source is where the file lives on your server. Leave the container's `target: /game/nemo.apk` as it is. Docker mounts the original APK read-only and keeps your reef in the `nemos-reef_reef-data` volume.
 
-## 2. Copy the Compose file
+- **Portainer:** go to **Stacks → Add stack**, name it `nemos-reef`, paste the edited Compose file into the web editor and deploy it.
+- **Terminal:** save the edited file as `compose.yaml` and run `docker compose up -d` from that folder.
+- **OpenMediaVault Compose plugin:** follow the [OpenMediaVault guide](OMV.md).
 
-This version lets Docker look after your saved reefs. **Change the APK
-`source:` path.** If port 8080 is already used, choose a free port using
-[the port-conflict instructions](TROUBLESHOOTING.md#port-is-already-allocated).
+If port 8080 is in use, change the number on the left of `"8080:8080"` to a free port. For example, `"8085:8080"` makes the server available on port 8085.
 
-Want saves in your own visible folder instead? Use [Shared folders](SHARES.md)
-in place of this step.
+## Check the connection
 
-```yaml
-name: nemos-reef
-
-services:
-  nemo:
-    image: ghcr.io/lozza/nemos-reef-revival:latest
-    pull_policy: always
-    ports:
-      - "8080:8080"
-    volumes:
-      - type: bind
-        # Change this to your original APK's full path on the Docker host.
-        source: /path/to/nemo.apk
-        target: /game/nemo.apk
-        read_only: true
-        bind:
-          create_host_path: false
-      - reef-data:/data
-    restart: unless-stopped
-
-volumes:
-  reef-data:
-    name: nemos-reef_reef-data
-```
-
-[Copy the raw Compose file](https://raw.githubusercontent.com/lozza/nemos-reef-revival/main/compose.yaml).
-
-Keep `target: /game/nemo.apk` unchanged: that is the path inside the container.
-`read_only: true` lets the server read the APK without changing it.
-`reef-data:/data` stores accounts and reefs in the Docker volume
-`nemos-reef_reef-data`.
-
-## 3. Start it
-
-**Portainer:** open **Stacks → Add stack → Web editor**, name the stack
-`nemos-reef`, paste your edited Compose file, then **Deploy the stack**.
-
-**Docker terminal:** save your edited file as `compose.yaml`. Open a terminal
-in that folder and run:
-
-```sh
-docker compose up -d
-```
-
-**OpenMediaVault:** follow [the OMV steps](OMV.md).
-
-## 4. Check it works
-
-Open this address in a browser on your home network, replacing the IP:
+On your Android device, open the server's health page while connected to your home network:
 
 ```text
-http://YOUR-SERVER-IP:8080/healthz
+http://192.168.1.20:8080/healthz
 ```
 
-You should see `{"status":"ok"}`. If you changed the host port, use that port
-here too. Keep the server's address handy, without `/healthz`.
+Replace the example IP and port with yours. If you see `{"status":"ok"}`, [patch and install the game](PATCHING.md) using that same IP and port. Keep the server on your home network or a private VPN.
 
-**Next: [Patch and install the APK](PATCHING.md).**
-
-For updates, see [Saves and backups](SAVES.md#update-the-server).
-For errors, see [Troubleshooting](TROUBLESHOOTING.md).
-
-For algae exchanges, seed settings and the previous-economy option, see
-[Revival economy](ECONOMY.md).
+[Use a shared folder for saves](SHARES.md) · [Back up or update the server](SAVES.md) · [Troubleshooting](TROUBLESHOOTING.md)

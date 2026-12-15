@@ -1,47 +1,21 @@
-# Game status and playing
+# Game status
 
-[All guides](README.md)
+## Windows and Linux
 
-The server is in early development. It has run on a real Fire 7, but gameplay
-is still being reconstructed. Back up your reef before updating.
+The [Windows beta](https://github.com/lozza/nemos-reef-revival/blob/main/DESKTOP.md) and [Linux build](https://github.com/lozza/nemos-reef-revival/blob/main/LINUX.md) are available. On both platforms, opening a large Nursery tab can take a while. There are also reports of rendering problems in the Nursery and quest counters catching up after a restart.
 
-For the changes we've made to the original game, see
-[Changes from the original game](CHANGES.md).
+The current Windows beta has Nursery and Hide and Seek changes that still need player testing. Check the release notes in each platform's guide to see which fixes are in your build.
 
-## Implemented
+## Android and the server
 
-- Login, saved reefs, buying, placing, feeding, moving and collecting.
-- The original starter reef.
-- Friends: add by name, visit reefs and help each other.
-- Story: 210 original quests plus 36 time-event quests, with original IDs and text.
-- Level-based shop locks, Get It Early purchases and daily hidden-plant rewards.
-- Treasure chests after their tutorial, and Squirt's Hide and Seek after “Let's Play!”.
-- Vitality from plants and fish, with level caps; upgraded plant Patches from about level 10.
-- Mr. Ray's daily homework from about level 9.
-- Seasonal events on their dates, and other events rotating on weekends from level 6.
+You can save your reef, buy and grow plants, collect harvests and attract fish. The server has 210 story quests and 36 event quests. Mr. Ray's daily homework, treasure chests and Squirt's Hide and Seek become available as you progress. The [changes guide](CHANGES.md) covers restored events and the changes to how you earn and spend resources.
 
-- Revival balance: reduced growth costs, larger slow-producer harvests,
-  story/level-up pearls, affordable rare-fish feeding, improved mystery seeds
-  and a capped sand-dollar/algae exchange. See [Revival economy](ECONOMY.md)
-  and [balance examples](BALANCE.md). Longer-term pacing still needs player feedback.
-
-## Still missing or imperfect
-
-Co-op quests are not implemented. The Android Studio emulator can draw some
-sand paths white; real devices have not shown that issue.
+Co-op quests are still missing. Some sand paths can show up white in the Android Studio emulator. We've played the Android build on a Fire 7 tablet, but graphics can vary by device.
 
 ## Players and friends
 
-Each device is a separate player. On first start, choose a profile name.
-Names are unique; a number is added if a name is already taken.
+Each device gets its own player profile. If your chosen name is taken, the game adds a number. The age you choose sets the game's Kids edition, which has easier fish combinations, hints on guest missions and three extra quests. That takes effect the second time you open the game.
 
-The game's age choice affects its Kids edition: easier fish combinations,
-guest-mission hints and three extra quests. It takes effect from the second
-launch, after the client has reported its age group.
+To add a friend, open **Friends → Invite** and enter their player name. You both need to connect to the same server. You can visit their reef, help up to five times a day and see their sticker album and Vitality.
 
-To add a friend, open **Friends → Invite** and enter their profile name.
-Both players must use the same server. You can visit and help with five actions
-per day, and view each other's sticker album and Vitality.
-
-[Report a problem](TROUBLESHOOTING.md#reporting-a-game-problem) ·
-[Back up your reef](SAVES.md)
+[Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438) · [Back up your reef](SAVES.md)

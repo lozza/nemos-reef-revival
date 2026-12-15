@@ -1,37 +1,19 @@
-# OpenMediaVault setup
+# Run the Android server on OpenMediaVault
 
-[All guides](README.md)
-
-Use this if OMV already has the Compose plugin installed. If you manage Docker
-through Portainer instead, follow [Docker setup](DOCKER.md).
+Use **Services → Compose → Files** if your OpenMediaVault installation has the Compose plugin. If you use Portainer, follow the [Docker guide](DOCKER.md) instead.
 
 ## 1. Choose your storage
 
-Copy your original Android 1.8.1 APK to an OMV share. Under
-**Storage → Shared Folders**, find the share's absolute Linux path.
-
-Choose one Compose file:
-
-| Where to save reefs | File and instructions |
-|---|---|
-| Let Docker manage saves; easiest setup | [Docker setup, steps 1–2](DOCKER.md#1-put-the-original-apk-on-your-server) |
-| In a folder on your own share | [Shared folders](SHARES.md) |
+Copy your original Android 1.8.1 APK to a share. You can find the share's full path under **Storage → Shared Folders**. Use [compose.yaml](compose.yaml) to let Docker keep the saves in a volume, or follow the [shared folder guide](SHARES.md) if you want to see the save files on your share.
 
 ## 2. Deploy
 
-1. Open **Services → Compose → Files** and create `nemos-reef`.
-2. Paste your chosen Compose file into **File**.
-3. Edit its `source:` paths to match your OMV paths. Leave **Environment** empty.
-4. Save, then choose **Up**. There is no Build step.
+1. Add a Compose file named `nemos-reef` under **Services → Compose → Files**.
+2. Paste in the Compose file. Set `source:` to the full path of your APK. If you're using the shared-folder version, set the second `source:` to your save folder.
+3. Leave **Environment** empty, save and click **Up**.
 
-If the chosen port is busy, [find an available port](TROUBLESHOOTING.md#port-is-already-allocated).
+## Check the connection
 
-## 3. Check and connect
+On your Android device, open `http://YOUR-OMV-IP:8080/healthz` using your server's IP. If you changed the published port, use that port here too. Once you see `{"status":"ok"}`, [patch and install the game](PATCHING.md) with the same IP and port.
 
-Open `http://YOUR-OMV-IP:8080/healthz` in a browser. Replace the IP and,
-if you changed it, the port. You should see `{"status":"ok"}`.
-
-**Next: [Patch and install the APK](PATCHING.md)** using that same OMV IP and port.
-
-[Folder permissions](SHARES.md#2-allow-the-server-to-save) ·
-[Backups and updates](SAVES.md)
+[Port problems](TROUBLESHOOTING.md#port-is-already-allocated) · [Backups and updates](SAVES.md) · [All guides](README.md)
