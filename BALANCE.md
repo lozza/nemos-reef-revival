@@ -1,43 +1,49 @@
 # Revival economy: balance examples
 
-[All guides](README.md) · [Revival economy](ECONOMY.md)
+These figures match Windows beta 8, Linux 2026.12.13.3 and the published Android server. They come from the released server code and an original Android 1.8.1 APK.
 
-These estimates use the settings from the server and an original Android 1.8.1 APK. “Classic” refers to the earlier server settings.
+**Classic** is the project's earlier reconstructed economy, available as an option on the self-hosted server. Its numbers describe that setting. The original Disney server's prices and timers may have differed. **Revival** is the economy used by the desktop builds and the default on the Android server.
 
-## Checking in twice a day
+## Harvests with two visits a day
 
-The daily columns show what one fully grown plant would produce on day 14 if you checked it twice a day for 15 minutes, twelve hours apart. The model checks for a harvest once a minute during each visit. Each plant can hold one harvest. The figures exclude quests, upgrades and the exchange.
+Each row represents one fully grown plant. The model checks for a harvest every minute during two 15-minute visits, twelve hours apart, and reports the total on day 14. A plant holds one ready harvest. These are estimates for that schedule and exclude upgrades, quests and the exchange.
 
-| Plant | Classic harvest / wait | Revival harvest / wait | Classic/day | Revival/day |
-|---|---:|---:|---:|---:|
-| Blue Mushroom Coral | 10 / 1 h | 20 / 1 h | 20 | 40 |
-| Green Mushroom Coral | 15 / 5 h | 120 / 4 h | 30 | 240 |
-| Bamboo Coral | 50 / 24 h | 240 / 4 h | 50 | 480 |
-| Tentacle Coral | 40 / 8 h | 560 / 4 h | 80 | 1120 |
-| Barrel Sponges | 250 / 24 h | 800 / 4 h | 250 | 1600 |
-| Blue Tube Sponges | 50 / 4 h | 1520 / 4 h | 100 | 3040 |
-
-## Example daily budgets
-
-Each example has five fully grown corals and two fully grown sand dollar plants, checked twice a day. The algae budget covers growing three new Nursery plants at that level's highest cost, growing a Mystery Seed and feeding a fish that gives one pearl. The plant purchase prices and the seed's 150 sand dollars are separate. Quest and daily rewards are excluded.
-
-| Level | Coral ×5; coin plant ×2 | Algae/day | Sand dollars/day | Algae spent | Algae left |
+| Plant | Resource | Classic harvest and wait | Revival harvest and wait | Classic per day | Revival per day |
 |---|---|---:|---:|---:|---:|
-| 6 | coral_circles_green; plant_sponge_beds_yellow | 1200 | 800 | 880 | 320 |
-| 20 | coral_bamboo; plant_barrel_sponge | 2400 | 3200 | 1930 | 470 |
-| 38 | coral_tentacle; plant_tube_sponge_blue | 5600 | 6080 | 3280 | 2320 |
+| Blue Mushroom Coral | Algae | 10 every 1 h | 20 every 1 h | 20 | 40 |
+| Green Mushroom Coral | Algae | 15 every 5 h | 120 every 4 h | 30 | 240 |
+| Bamboo Coral | Algae | 50 every 24 h | 240 every 4 h | 50 | 480 |
+| Tentacle Coral | Algae | 40 every 8 h | 560 every 4 h | 80 | 1,120 |
+| Barrel Sponges | Sand dollars | 250 every 24 h | 800 every 4 h | 250 | 1,600 |
+| Blue Tube Sponges | Sand dollars | 50 every 4 h | 1,520 every 4 h | 100 | 3,040 |
+
+## Example daily budgets in Revival
+
+Each reef starts with five fully grown corals and two fully grown sand dollar plants. It uses the same two-visit schedule. The algae allowance sets aside **25 × your level** for each of three new Nursery plants, 180 algae to feed a Mystery Seed and up to 250 to feed a fish that gives one pearl. Actual feeding costs can be lower because the cap is based on the plant's unlock level and each feed is rounded down.
+
+The plant purchase prices and the Mystery Seed's 150 sand dollars are separate. The harvest totals leave out quests, daily rewards and the algae exchange.
+
+| Level | Five corals | Two sand dollar plants | Algae earned | Sand dollars earned | Algae set aside | Algae left after allowance |
+|---|---|---|---:|---:|---:|---:|---:|
+| 6 | Green Mushroom Coral | Yellow Sponge Beds | 1,200 | 800 | 880 | 320 |
+| 20 | Bamboo Coral | Barrel Sponges | 2,400 | 3,200 | 1,930 | 470 |
+| 38 | Tentacle Coral | Blue Tube Sponges | 5,600 | 6,080 | 3,280 | 2,320 |
 
 ## Growing costs
 
-| Plant | Classic total algae | Revival total algae | Classic growing time | Revival growing time |
+The algae totals include every feed. Growing times assume you feed again as soon as the next stage is ready.
+
+| Plant | Classic algae | Revival algae | Classic growing time | Revival growing time |
 |---|---:|---:|---:|---:|
 | Bamboo Coral | 450 | 300 | 210 min | 60 min |
-| Barrel Sponges | 4500 | 498 | 15 min | 15 min |
-| Yellow Mangrove | 15000 | 948 | 3 min | 3 min |
+| Barrel Sponges | 4,500 | 498 | 15 min | 15 min |
+| Yellow Mangrove | 15,000 | 948 | 3 min | 3 min |
 
-## Pearls from playing
+## Daily pearls in both modes
 
-| Level | Guaranteed pearls a day (all three taps) | Average pearls from all three taps | Days to 10 / 25 pearls from the guarantee alone |
+Classic and Revival use the same daily reward. The third tap guarantees pearls, and each of the first two has a 15% chance of giving the same number. The average is over many days. The last column starts from zero pearls and counts only the guaranteed reward at that level.
+
+| Level | Pearls guaranteed on the third tap | Average pearls from all three taps | Days to 10 / 25 pearls from the third tap alone |
 |---|---:|---:|---:|
 | 6 | 2 | 2.6 | 5 / 13 |
 | 10 | 3 | 3.9 | 4 / 9 |
@@ -45,19 +51,8 @@ Each example has five fully grown corals and two fully grown sand dollar plants,
 | 38 | 5 | 6.5 | 2 / 5 |
 | 51 | 7 | 9.1 | 2 / 4 |
 
-The table only counts daily rewards. You'll also earn pearls as you level up and finish eligible story or Tank Gang quests from level 6.
+Revival also gives pearls for levelling up and for eligible story or Tank Gang quests based on the level the quest unlocks at. There are 62 one-off quests with pearl rewards in the Revival catalogue, worth 188 pearls across all entries. That total includes separate Kids edition versions of quests.
 
-There are 62 one-off quests that give pearls, 188 pearls in total. That
-includes the Kids edition versions, so one player can't get all of them.
+The Blue Bicolor Angelfish gives four pearls per feed in both modes. It costs 450,000 algae to feed in Classic and 1,000 in Revival. A paid speed-up costs five pearls in Revival. The Extraordinary Seed costs 10 pearls at its normal Nursery price.
 
-Rare fish still give the same pearls, but cost at most 250 algae per pearl and
-take at most 24 hours. For example, the four-pearl Blue Bicolor Angelfish now
-costs 1,000 algae instead of 450,000. Speeding it up costs five pearls, so you
-can't speed it up and collect to farm pearls. You still have to get rare
-plants and fish by playing. Rewards are always whole numbers.
-
-Premium nursery items still cost 3–25 pearls, and the guaranteed-rare seed is
-still 10. You can't swap sand dollars for pearls in this version. Pearls come
-from fish, quests and daily rewards. The example budgets leave out the algae exchange.
-
-See the [economy guide](ECONOMY.md) for the growth and harvest caps, exchange limits and details for existing saves.
+[Economy rules and exchange limits](ECONOMY.md) · [Game changes](CHANGES.md)
