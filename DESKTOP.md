@@ -16,6 +16,8 @@ The game checks for updates when you open it. You can keep using the same shortc
 
 Your reef saves automatically. To make a backup, close the game and copy `%LOCALAPPDATA%\NemosReef\work\play`.
 
-Beta 8 is out for testing. It includes changes to reduce Nursery delays and stop Hide and Seek from showing a failure on startup. A large Nursery tab may still take a few seconds the first time it opens. If you get stuck there, try **Back**.
+## Known issues
+
+Beta 8 includes Nursery loading improvements, and players still report hangs when opening the Nursery or switching tabs. If you get stuck there, try **Back**. The fix for the Hide and Seek failure popup when you open your reef is still being tested. There are also reports of missing background music and a missing Hide and Seek reward notification. [Current Windows issues](STATUS.md#windows-desktop--beta-8)
 
 [Beta 8 release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/windows-v0.1.0-beta.8) · [Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438) · [All guides](README.md)

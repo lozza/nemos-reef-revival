@@ -20,6 +20,8 @@ If you have the music, put `music0.mp3` through `music3.mp3` (or the matching `.
 
 Reopen the game to check for updates. If your build predates the updater, close it, extract the current download into a new folder and copy your APK and optional music across. Your reef is stored separately at `~/.local/share/nemos-reef/work/play`. Close the game before backing up that folder or opening another copy.
 
-The current release restores the yellow tentacles and front rim on Nemo's anemone, including on existing reefs. The Nursery can still take a while to load on Linux.
+## Known issues
+
+The current build restores the missing tentacles and front rim on Nemo's anemone, including on existing reefs. It also makes Squirt's story wait until the Hide and Seek round ends. The Nursery can still be slow to open or switch tabs, and there are reports of delays in Collections. [Current Linux issues](STATUS.md#linux-desktop--202612133)
 
 [Linux release notes](https://github.com/lozza/nemos-reef-revival/releases/tag/linux-2026.12.13.3) · [Report a bug](https://discord.com/channels/1563263515261800500/1563320294930784438) · [All guides](README.md)
